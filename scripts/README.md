@@ -5,10 +5,10 @@ This directory houses the "Thin Orchestrators" for the **Blake Bimetallism** pro
 ## Core Endpoints
 
 1. **`analyze.py`**: Interacts with the programmatic models of Gresham's Law. It passes explicit reserve figures (e.g., Hamilton's baseline) into the `MetaStabilityMetrics` object and serializes the resulting "Entropy Gap" into a JSON file, guaranteeing that the mathematical assertions in the manuscript are dynamically generated.
-2. **`generate_figures.py`**: Bootstraps the `src/viz/` topological mathematical engine. It invokes the 6 specific visualizations (e.g., 3D fracture planes, historic time series) and saves them as artifact images to be embedded in the PDF via LaTeX.
+2. **`generate_figures.py`**: Bootstraps the `src/viz/` mathematical engine. It invokes the 7 renderers (e.g., the 2D Gresham phase-space streamplot, historic time series) and writes each one in a dark and a light theme as PNG and PDF to `output/figures/` for embedding via LaTeX.
 
 ### Execution
-While you can run these individually (e.g., `python3 scripts/generate_figures.py`), they are purposefully built to be executed automatically by the template's root DAG pipeline:
+These scripts import the project as `projects.blake_bimetalism.*` and the template's `infrastructure` package, so they are executed by the host template's root DAG pipeline from the template root (this project is checked out there as `projects/blake_bimetalism/`):
 ```bash
 ./run.sh --pipeline --project blake_bimetalism
 ```

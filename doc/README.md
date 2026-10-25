@@ -6,7 +6,7 @@ This `doc/` directory serves as the technical referencing hub for the `blake_bim
 
 ## The 20-Chapter Manuscript Integration
 
-The manuscript is constructed from 20 rigorously synchronized Markdown files that trace a seamless historical arc. The Root Run Orchestrator (`run.sh`) processes these via LaTeX natively:
+The manuscript is constructed from 20 rigorously synchronized Markdown files that trace a seamless historical arc. The host template's root run orchestrator (`run.sh --pipeline --project blake_bimetalism`, invoked from the template root where this project lives at `projects/blake_bimetalism/`) processes these via LaTeX natively:
 
 ### Abstract & Introduction (The Framing)
 - `00_abstract.md`: Executive summary of the 500-year dual-value thesis.
@@ -43,15 +43,15 @@ The manuscript is constructed from 20 rigorously synchronized Markdown files tha
 ## The `src/viz/` Programmatic Engine
 
 Beyond narrative prose, this project utilizes a subpackage (`src/viz/`) to formally generate 7 distinct mathematical charts that are directly referenced in the manuscript:
-1. **Bimetallic and Prophetic Timeline** (`timeline.png`)
-2. **The Arbitrage Fracture** (`historic_ratio.png`)
-3. **Procedural Alchemy of Bimetallic Vectors** (`alchemical_bimetallism.png`)
-4. **The Flight of Credit: Bank of England Reserves** (`historic_reserves.png`)
-5. **The Monetary Ascension: From Ulro to Eden** (`fourfold_mapping.png`)
-6. **Topological Fracture of Gresham's Law** (`topological_fracture.png`)
-7. **Contemporary GSR Resurgence** (`gsr_contemporary.png`)
+1. **Bimetallic and Prophetic Timeline** (`timeline_dark.pdf` in the manuscript; also emitted as `timeline_light.pdf`, plus `timeline_{dark,light}.png`)
+2. **The Arbitrage Fracture** (`historic_ratio_dark.pdf`)
+3. **Procedural Alchemy of Bimetallic Vectors** (`alchemical_bimetallism_dark.pdf`)
+4. **The Flight of Credit: Bank of England Reserves** (`historic_reserves_dark.pdf`)
+5. **The Monetary Ascension: From Ulro to Eden** (`fourfold_mapping_dark.pdf`)
+6. **Topological Fracture of Gresham's Law** (`topological_fracture_dark.pdf`)
+7. **Contemporary GSR Resurgence** (`gsr_contemporary_dark.pdf`)
 
-These outputs are generated deterministically via `scripts/generate_figures.py` during the `02_run_analysis.py` pipeline phase.
+Every renderer is written to `output/figures/` in both a dark and a light theme, each as 300 DPI PNG and vector PDF. These outputs are generated deterministically via `scripts/generate_figures.py`, which the host template's root pipeline invokes during its analysis stage (`02_run_analysis.py`).
 
 ## Documentation Style Guide & Rendering Standards
 
@@ -62,7 +62,7 @@ To guarantee a zero-warning rendering pipeline across HTML, PDF, and Slides, the
 - **Header Spacing**: Consistent markdown style must be maintained: all headers (`#`, `##`, `###`) require a trailing blank line before any subsequent text to ensure compatibility with downstream linting and parsing engines.
 
 ## Quick Start
-To build the finalized PDF manuscript containing the 20 chapters and beautifully integrated programmatic visualization:
+To build the finalized PDF manuscript containing the 20 chapters and beautifully integrated programmatic visualization, run the host template's root pipeline from the template root (this project lives there as `projects/blake_bimetalism/`):
 ```bash
 ./run.sh --pipeline --project blake_bimetalism
 ```

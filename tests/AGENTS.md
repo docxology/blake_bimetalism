@@ -10,7 +10,7 @@ The `tests/` folder ensures the mathematical integrity and deterministic executi
 
 The tests must interact with the *real* outputs and methods located in `src/`. The use of `unittest.mock` to artificially bypass analysis engines or fake the presence of data files is an absolute violation of the thesis integrity.
 
-- If testing the 3D Topological Gresham's Law chart, the test must verify the presence of the actual `matplotlib/networkx` generated elements on disk.
+- If testing the Topological Gresham's Law chart, the test must verify the presence of the actual `matplotlib`-generated elements on disk (the renderer is a 2D `streamplot`).
 - If testing the textual assertions, the file references must strictly point to the real files (`00_abstract.md` through `07_conclusion.md`).
 
 ### 2. Coverage Minimums

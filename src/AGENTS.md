@@ -14,12 +14,12 @@ This directory contains the core mathematical, topological, and quantitative bus
 ### 2. The `src/viz/` Graphics Engine
 
 - Advanced, programmatic visualizations are handled by the `src/viz/` subpackage.
-- Renderers use `matplotlib` to write **PNG** figures (300 DPI) via shared styling in `viz/core.py` (`COLORS`, `apply_dark_style`, `save_and_close`, spine/legend helpers). The topological fracture figure is a **2D** `streamplot` phase-space field, not a 3D plot.
+- Renderers use `matplotlib` to write **PNG** (300 DPI) and vector **PDF** figures via shared styling in `viz/core.py` (`COLORS`, `MIN_FONT`, `apply_style`, `save_and_close`, spine/legend helpers). The topological fracture figure is a **2D** `streamplot` phase-space field, not a 3D plot.
 - `src.figures.py` acts as a facade pattern, bubbling up the visualization rendering methods from the deep `src.viz` architecture so that `scripts/generate_figures.py` can invoke them cleanly.
 
 ### 3. File Responsibilities
 
-- `__init__.py`: Package initialization; exposes high-level analysis routines.
+- `__init__.py`: Package docstring and module index (`__all__ = ["analysis", "manuscript"]`).
 - `analysis.py`: Contains dataclasses and logic to compute the structural mismatch (Entropy Gap) between legal fiat mint ratios and Euclidean market realities.
 - `figures.py`: Maps and exports rendering functions from the `viz/` engine.
 - `manuscript.py`: Interfaces with the LaTeX template and manages variable injections from the analysis engines.

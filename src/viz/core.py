@@ -1,7 +1,6 @@
 
 import matplotlib.pyplot as plt
-import matplotlib.patches as patches
-import numpy as np
+import numpy as np  # re-exported to the renderers alongside the shared styling helpers
 from pathlib import Path
 from typing import Any
 

@@ -17,7 +17,7 @@ This project strictly adheres to the repository's **Two-Layer Architecture**, **
 ### 2. Thin Orchestrators (`scripts/`)
 - Scripts (e.g., `scripts/analyze.py`, `scripts/generate_figures.py`) MUST NOT contain business logic.
 - They must import from `projects.blake_bimetalism.src.*` to orchestrate operations.
-- They output serialized results (e.g., 6 mathematical `.svg` figures) to `output/` so that the DAG pipeline can ingest and normalize them for LaTeX.
+- They output serialized results (e.g., the 7 mathematical figures as PNG + PDF) to `output/` so that the DAG pipeline can ingest and normalize them for LaTeX.
 
 ### 3. Zero-Mock Testing (`tests/`)
 - All tests in `tests/test_*.py` operate without mocking core business logic.
@@ -33,10 +33,12 @@ This project strictly adheres to the repository's **Two-Layer Architecture**, **
 
 ## 🚀 Execution
 
-This project is automatically discovered and processed by the root 10-stage pipeline, which will sequentially assemble the 20 markdown sources, resolve bibliography, and produce LaTeX, PDF, and HTML targets:
+This project is automatically discovered and processed by the host template's root 10-stage pipeline, which sequentially assembles the 20 markdown sources, resolves the bibliography, and produces LaTeX, PDF, and HTML targets. Both commands are run from the template root, where this project is checked out as `projects/blake_bimetalism/`:
 ```bash
 # Run the complete manuscript processing pipeline
 ./secure_run.sh --project blake_bimetalism
 # Or bypass the interactive menu:
 ./run.sh --pipeline --project blake_bimetalism
 ```
+
+Without that template checkout (i.e. in a bare clone of this directory), only the domain layer is importable in isolation: `src/` and `scripts/` import the template's `infrastructure` package and the project itself as `projects.blake_bimetalism.*`, so the `tests/` suite cannot be collected here. Dependencies are declared in `pyproject.toml` and pinned in `uv.lock` (`uv sync --extra dev`).

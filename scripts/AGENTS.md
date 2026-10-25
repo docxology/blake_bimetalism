@@ -11,7 +11,7 @@ This directory acts as the execution bridge between the `blake_bimetalism` mathe
   1. Boot up the logger.
   2. Setup the output directories (e.g., `../output/data/` or `../output/figures/`).
   3. Import the heavy-lifting functions from `projects.blake_bimetalism.src`.
-  4. Invoke those functions to generate finalized JSONs, SVGs, or PNGs.
+  4. Invoke those functions to generate finalized JSONs, PNGs, or PDFs.
   5. Save the output to disk for the next DAG stage to ingest.
 
 ### 2. DAG Execution Interface
@@ -20,4 +20,4 @@ This directory acts as the execution bridge between the `blake_bimetalism` mathe
 
 ### 3. File Responsibilities
 - `analyze.py`: Ingests the `MetaStabilityMetrics` class from `src/analysis.py` to serialize the "Gresham Entropy Gap" and "Visionary Inversion Gap" metrics into `output/data/metastability_results.json`.
-- `generate_figures.py`: Ingests the 6 topological/mathematical rendering endpoints from `src/figures.py` and actively writes their PNG/SVG visual outputs to `output/figures/`.
+- `generate_figures.py`: Ingests the 7 mathematical rendering endpoints from `src/figures.py` and actively writes their PNG/PDF visual outputs to `output/figures/`.

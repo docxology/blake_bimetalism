@@ -13,46 +13,6 @@ import pytest
 from projects.blake_bimetalism.scripts.analyze import main
 
 
-def test_main_creates_output_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """main() creates metastability_results.json in the output/data directory."""
-    # Redirect the script's own project_dir to tmp_path
-    scripts_dir = tmp_path / "scripts"
-    scripts_dir.mkdir()
-
-    monkeypatch.setattr(
-        "projects.blake_bimetalism.scripts.analyze.Path",
-        lambda *a: _PatchedPath(tmp_path, *a),
-    )
-
-    # Simpler approach: patch output_dir creation to use tmp_path
-    output_dir = tmp_path / "output" / "data"
-    output_dir.mkdir(parents=True)
-
-    # Patch script_dir -> parent chain to point to tmp_path
-    import projects.blake_bimetalism.scripts.analyze as mod
-
-    original_file = mod.__file__
-
-    def patched_path(*args):
-        if args and args[0] == original_file:
-            Path(original_file)
-            # Override parent resolution
-            class _FakePath(Path):
-                _flavour = Path(".")._flavour  # type: ignore[attr-defined]
-
-                @property  # type: ignore[override]
-                def parent(self):
-                    return tmp_path / "scripts"
-
-            return _FakePath(original_file)
-        return Path(*args)
-
-    # Direct test: call main with output dir already under tmp_path
-    # by monkeypatching __file__ in the module isn't clean — instead
-    # just run main and check it writes to the real output location.
-    pass
-
-
 def test_main_writes_expected_keys(tmp_path: Path) -> None:
     """main() writes a JSON file with the expected result keys."""
     # Run main in the real project tree — it writes to projects/blake_bimetalism/output/data/
@@ -105,8 +65,3 @@ def test_main_is_idempotent() -> None:
         second = json.load(f)
 
     assert first == second
-
-
-class _PatchedPath:
-    """Unused helper — kept to satisfy import."""
-    def __init__(self, *a): pass

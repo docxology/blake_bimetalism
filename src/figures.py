@@ -4,7 +4,6 @@ This module imports the 7 mathematical visualizations from the `src.viz` program
 to enforce architectural purity, exposing them to the `scripts/generate_figures.py` pipeline.
 """
 
-from pathlib import Path
 from infrastructure.core.logging.utils import get_logger
 
 logger = get_logger(__name__)

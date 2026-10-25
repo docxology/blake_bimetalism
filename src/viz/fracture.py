@@ -8,7 +8,6 @@ Annotated with the Velde stability bound M−c < R < M+c, the 1797 and 1816
 fracture boundaries, and interpretive quadrant labels.
 """
 import matplotlib.pyplot as plt
-import matplotlib.patches as patches
 from .core import COLORS, MIN_FONT, apply_style, np, save_and_close
 from pathlib import Path
 

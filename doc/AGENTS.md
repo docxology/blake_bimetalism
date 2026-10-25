@@ -9,13 +9,13 @@ This directory acts as the central Reference Hub for the `blake_bimetalism` manu
 ### 1. Parity Between Documentation and Pipeline
 
 - If a new chapter (e.g., `07_conclusion.md` or `S01_supplement.md`) is added to the `manuscript/` directory, it MUST simultaneously be indexed in `doc/README.md`.
-- Similarly, if any new Python programmatic charts are added to `src/viz/generators.py`, they MUST be logged under the **The `src/viz/` Programmatic Engine** block here.
+- Similarly, if any new Python programmatic charts are added to a module in `src/viz/` (one renderer per module, re-exported through `src/viz/__init__.py` and `src/figures.py`), they MUST be logged under the **The `src/viz/` Programmatic Engine** block here.
 - Documentation drift is strictly prohibited under the project's Zero-Mock governance structure.
 
 ### 2. Scholarly Verification
 
 - Any historical claim (e.g., the 50% deflation from 1865-1896, or the 1965 Coinage Act) mentioned in `doc/` must perfectly mirror the verified BibTeX (`references.bib`) citations encoded in the main manuscript.
-- Never stub or hallucinate historical metadata in this directory. If unsure, query `references.bib` or execute `mcp_perplexity-ask_perplexity_ask`.
+- Never stub or hallucinate historical metadata in this directory. If unsure, query `references.bib`.
 
 ### 3. Read-Only Context
 

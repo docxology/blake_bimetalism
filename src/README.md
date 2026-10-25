@@ -7,7 +7,7 @@ This module provides the business logic, mathematical modeling, and visualizatio
 - **`analysis.py`**: Quantifies the structural divergence between historical mint ratios (e.g., Hamilton's 15:1; Newton's 15.21:1) and fluctuating European market ratios. It computes the "Gresham Entropy Gap"—a thermodynamic framing of how bi-metal equilibrium violently breaks down into monometallic flight.
 - **`figures.py`**: A facade module that imports the 7 mathematical visualizations from the dedicated `src.viz` engine and exposes them seamlessly to the pipeline orchestrators.
 - **`manuscript.py`**: Serializer and data-injector object ensuring the quantitative outputs derived from `analysis.py` can be explicitly mapped into the 20 markdown manuscript sources.
-- **`viz/`**: Dedicated subpackage constructing 3D topological surfaces and bipartite graphs (using `matplotlib` and `networkx`) to represent systemic monetary collapse and sound money resistance.
+- **`viz/`**: Dedicated subpackage building the seven charts with `matplotlib` and `numpy`—a timeline, the historic ratio and Bank of England reserve series, a 5000-point harmonograph, the fourfold (Ulro→Eden) tier diagram, the 2D Gresham phase-space streamplot, and the contemporary GSR/Fed-balance-sheet panels—to represent systemic monetary collapse and sound money resistance.
 
 ## Academic Parity
 
