@@ -18,10 +18,6 @@ def render_alchemical_bimetallism(output_path: Path, dark: bool = False) -> None
     (wider orbit) in meta-stable generation, transitioning to fracture at the
     1816 singular boundary.
     """
-    fig = plt.figure(figsize=(16, 10), constrained_layout=True)
-    apply_style(fig, fig.add_subplot(1, 1, 1))
-    plt.close()  # close the dummy axes
-
     fig, ax = plt.subplots(figsize=(16, 10), constrained_layout=True)
     apply_style(fig, ax, dark=dark)
 
