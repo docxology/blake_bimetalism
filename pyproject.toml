@@ -12,7 +12,7 @@ description = "William Blake and Bimetallism: Meta-stability and Nonduality in P
 authors = [
     {name = "Daniel Friedman", email = "daniel@activeinference.institute"}
 ]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "matplotlib>=3.10.0",
     "numpy>=2.2.0",
