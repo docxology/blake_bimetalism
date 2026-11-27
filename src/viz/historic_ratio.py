@@ -2,8 +2,8 @@
 Historic Gold-to-Silver Ratio: Transatlantic Arbitrage Dynamics (1717–1873).
 
 Plots Newton's frozen English Mint Ratio (15.21:1), Hamilton's US Mint Ratio
-(15:1 → 16:1 after 1834), and the fluctuating European market reality, with
-fill-between regions encoding the Gresham 'escape velocity' profit margins.
+(15:1 → 16:1 after 1834), and embedded approximate market ratios.
+Shading illustrates the difference between the assumed market and mint ratios.
 Annotates five key monetary events with rotated labels.
 """
 import matplotlib.pyplot as plt
@@ -14,8 +14,7 @@ from .core import COLORS, MIN_FONT, apply_style, default_legend, save_and_close,
 
 
 def render_historic_ratio(output_path: Path, dark: bool = False) -> None:
-    """Renders empirical divergence between Newton's 1717 Mint Ratio, Hamilton's US ratio,
-    and the European Market Ratio, showing the transatlantic arbitrage dynamics (1717–1873)."""
+    """Compare statutory reference ratios with embedded illustrative market points."""
 
     # ── UK context data ───────────────────────────────────────────────────────
     years_uk = [
@@ -52,7 +51,7 @@ def render_historic_ratio(output_path: Path, dark: bool = False) -> None:
     # ── Main series ───────────────────────────────────────────────────────────
     ax.plot(
         years_market_ext, market_ratio_ext,
-        label='European Market Ratio (Silver:Gold)',
+        label='Illustrative market points (silver:gold)',
         color=COLORS['chart_yellow'], linewidth=3,
         marker='o', markersize=6, zorder=4,
     )
@@ -75,13 +74,13 @@ def render_historic_ratio(output_path: Path, dark: bool = False) -> None:
         years_uk, mint_ratio_uk, [market_ratio[i] for i in range(len(years_uk))],
         where=(mr < muk), interpolate=True,
         color=COLORS['silver_light'], alpha=0.14,
-        label='Silver Undervalued → Drained Abroad (Gresham)',
+        label='Illustrative silver-export incentive',
     )
     ax.fill_between(
         years_uk, mint_ratio_uk, [market_ratio[i] for i in range(len(years_uk))],
         where=(mr > muk), interpolate=True,
         color=COLORS['chart_yellow'], alpha=0.14,
-        label='Gold Undervalued → Imported',
+        label='Illustrative gold-export incentive',
     )
 
     # ── Shaded Bank Restriction ───────────────────────────────────────────────
@@ -96,10 +95,10 @@ def render_historic_ratio(output_path: Path, dark: bool = False) -> None:
         (1792, COLORS['eden'],             'US Coinage Act\nHamilton 15:1', 14.10),
         (1797, COLORS['orc_fire'],         'Bank Restriction\n27 Feb 1797', 15.55),
         (1816, COLORS['urizenic_blue'],    'British Coinage Act\n(Gold Standard)', 14.10),
-        (1821, COLORS['beulah'],           "Peel's Act\nResumption", 15.35),
+        (1821, COLORS['beulah'],           "Bank resumes\nCash payments", 15.35),
         (1834, COLORS['accent_violet'],    'US ratio revised\n16:1', 13.98),
         (1844, COLORS['accent_magenta'],   'Bank Charter Act\n(Peel 1844)', 14.28),
-        (1873, COLORS['orc_fire'],         '"Crime of 1873"\nSilver demonetized', 14.10),
+        (1873, COLORS['orc_fire'],         '"Crime of 1873"\nStandard silver dollar omitted', 14.10),
     ]
     for yr, col, lbl, ty in events:
         ax.axvline(x=yr, color=col, linestyle=':', alpha=0.75, linewidth=1.8)
@@ -123,7 +122,7 @@ def render_historic_ratio(output_path: Path, dark: bool = False) -> None:
 
     # Source footnote
     ax.text(0.01, 0.02,
-            "Sources: Quinn 1996 (JEH); Flandreau 1996 (JEH); Laughlin 1898; Horsefield 1960",
+            "Market points: embedded approximations. Lines interpolate; mint ratios are references.",
             transform=ax.transAxes, fontsize=MIN_FONT - 1, color=COLORS['text_muted'],
             va='bottom', ha='left', fontstyle='italic')
 

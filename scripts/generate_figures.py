@@ -6,7 +6,7 @@ Adheres strictly to the Thin Orchestrator Pattern.
 """
 from pathlib import Path
 from infrastructure.core.logging.utils import get_logger
-from projects.blake_bimetalism.src.figures import (
+from src.figures import (
     render_timeline,
     render_fourfold_mapping,
     render_alchemical_bimetallism,

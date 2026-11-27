@@ -14,8 +14,7 @@ from .core import COLORS, MIN_FONT, apply_style, default_legend, save_and_close,
 
 
 def render_historic_reserves(output_path: Path, dark: bool = False) -> None:
-    """Renders empirical divergence of Bank of England note issuance vs.
-    gold reserves (1790–1821), showing the Urizenic credit expansion."""
+    """Compare embedded approximations of notes and reserves during restriction."""
 
     years    = [1790, 1793, 1795, 1797, 1799, 1801, 1803, 1805,
                 1807, 1809, 1811, 1813, 1815, 1816, 1818, 1820, 1821]
@@ -54,7 +53,7 @@ def render_historic_reserves(output_path: Path, dark: bool = False) -> None:
     events_top = [
         (1797, COLORS['orc_fire'],       '1797: Suspension\nof Specie', 'right'),
         (1816, COLORS['urizenic_blue'],  '1816: Coinage Act\n(Gold Std)', 'left'),
-        (1821, COLORS['eden'],           "1821: Peel's Act\nResumption", 'right'),
+        (1821, COLORS['eden'],           "1821: Bank resumes\nCash Payments", 'right'),
     ]
     for xv, col, lbl, side in events_top:
         ax.axvline(x=xv, color=col, linestyle=':', alpha=0.90, linewidth=2)
@@ -64,14 +63,14 @@ def render_historic_reserves(output_path: Path, dark: bool = False) -> None:
                 ha=ha, fontsize=MIN_FONT, fontweight='bold')
 
     # Blakean annotation
-    ax.text(1808, 16.8, "Urizen's Allegoric Riches:\nPaper displaces Gold",
+    ax.text(1808, 16.8, "Bank Restriction:\nNotes displace coin",
             color='white' if dark else 'black', style='italic', fontsize=MIN_FONT, ha='center',
             bbox=dict(facecolor=COLORS['box_fill_dark'] if dark else COLORS['box_fill_light'], 
                       edgecolor=COLORS['orc_fire'],
                       boxstyle='round,pad=0.5', alpha=0.85))
 
     ax.set_title(
-        "The Flight of Credit: Bank of England Notes vs. Gold Reserves (1790–1821)",
+        "Illustrative Bank of England Notes and Gold Reserves (1790–1821)",
         color='white' if dark else 'black', pad=22, fontsize=24, fontweight='bold', fontfamily='serif',
     )
     ax.set_ylabel('Millions (£ Sterling)', color=COLORS['text_light'] if dark else 'black',
@@ -101,12 +100,12 @@ def render_historic_reserves(output_path: Path, dark: bool = False) -> None:
     style_axes_spines(ax2)
     ax2.tick_params(colors=COLORS['text_light'] if dark else 'black', labelsize=MIN_FONT)
     default_legend(ax2, loc='upper right')
-    ax2.text(1806, 8, 'Nadir: ~6.7 % (1797 Suspension)',
+    ax2.text(1806, 8, '1797 scenario point: ~6.7 %',
              color=COLORS['orc_fire'], fontsize=MIN_FONT - 1, fontstyle='italic')
 
     # Source footnote
     ax2.text(0.01, 0.04,
-             "Sources: Clapham 1944; Fetter 1965; Tooke 1838 (£M approximate annual averages)",
+             "Notes and reserves: embedded approximate points. Coverage is reserves divided by notes.",
              transform=ax2.transAxes, fontsize=MIN_FONT - 1, color=COLORS['text_muted'],
              va='bottom', ha='left', fontstyle='italic')
 

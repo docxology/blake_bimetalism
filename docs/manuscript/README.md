@@ -1,6 +1,6 @@
 # Blake Bimetallism: Manuscript Sources
 
-This directory contains the root 20 Markdown documents comprising the *Blake Bimetallism* synthesis manuscript. It acts as the core scientific payload of the project.
+This directory contains the 20 maintained Markdown chapters comprising the *Blake Bimetallism* synthesis manuscript. It acts as the core scientific payload of the project.
 
 ## Document Structure
 
@@ -17,7 +17,7 @@ The manuscript is aggressively modularized for programmatic parsing and renderin
 ## Configuration & Bibliography
 
 The generation parameters are managed explicitly within `config.yaml`, including `paper.subtitle`, `paper.date`, `publication.journal`, `publication.year`, `metadata.geometry`, CC BY 4.0 licensing, `llm.reviews`, `llm.translations`, and the `testing.max_*` failure limits. The renderer discovers the manuscript in category order, with `00_abstract.md` first and any local `*.tex` files appended after the prose source.
-All historical quantitative quotes and philosophical framings are traced within `references.bib` via Pandoc / natbib. The combined PDF build inserts a page break before the reference list so the bibliography opens on a new page.
+The bibliography provides historical and literary references. The [figure provenance guide](../README.md#figure-inputs-and-provenance) describes the illustrative inputs separately. The combined PDF build inserts a page break before the reference list so the bibliography opens on a new page.
 
 ## Cross-references
 

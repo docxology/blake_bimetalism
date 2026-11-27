@@ -1,25 +1,7 @@
-# 🤖 AGENTS.md - Test Validation Subsystem
+# Test guidance
 
-## 🎯 Subsystem Overview
-
-The `tests/` folder ensures the mathematical integrity and deterministic execution rules of the Blake Bimetallism project. Extending the master `infrastructure/` package into `Layer 2`, it enforces structural assertions against the 20-file manuscript corpus, the `src/viz/` visual rendering engine, and the quantitative bimetallic gap matrices.
-
-## 🏗️ Technical Constraints
-
-### 1. Absolute Zero-Mock Policy
-
-The tests must interact with the *real* outputs and methods located in `src/`. The use of `unittest.mock` to artificially bypass analysis engines or fake the presence of data files is an absolute violation of the thesis integrity.
-
-- If testing the Topological Gresham's Law chart, the test must verify the presence of the actual `matplotlib`-generated elements on disk (the renderer is a 2D `streamplot`).
-- If testing the textual assertions, the file references must strictly point to the real files (`00_abstract.md` through `07_conclusion.md`).
-
-### 2. Coverage Minimums
-
-The `blake_bimetalism/tests/` bounds demand at least `90%` statement coverage by the infrastructure validators. Tests must traverse:
-
-- Historical boundaries (e.g., verifying that Newton's ratio does not fall below 15.21).
-- Script orchestrators (ensuring `scripts/analyze.py` properly triggers the DAG pipeline structure).
-
-### 3. Execution Context Isolation
-
-All tests must verify conditions cleanly without creating persisting filesystem garbage or corrupting the global state of the user. `tmp_path` fixtures must be used for all I/O boundary tests.
+Use the real model functions and figure writers in tests. Use `tmp_path` for
+result and figure files. The fixture ratios exercise the configured arithmetic;
+historical warrant belongs in the citations and the corresponding source
+records. Keep the [local test commands](README.md) and the branch coverage
+configuration in `pyproject.toml` aligned.
