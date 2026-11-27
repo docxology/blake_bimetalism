@@ -1,0 +1,204 @@
+{
+  "claims": [
+    {
+      "claim_id": "british-mint-fine-metal-weight-ratio",
+      "kind": "number",
+      "value": "15.21",
+      "source": "Fine silver by weight per unit of fine gold implied by 1717 British guinea ceiling",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "44.5 guineas per troy pound of standard gold at 11/12 fine, 62 shillings per troy pound of standard silver at 11.1/12 fine, and a ceiling of 21 shillings/guinea. 44.5 × 21 × 11.1 / (62 × 11) ≈ 15.209604.",
+      "primary_sources": [
+        {
+          "href": "https://newtonproject.ox.ac.uk/view/texts/normalized/MINT00322",
+          "locator": "MINT 19/2/111–16, opening report on mint weights and fineness"
+        },
+        {
+          "href": "https://newtonproject.ox.ac.uk/view/texts/diplomatic/MINT00334",
+          "locator": "MINT 19/2/119–20, proclamation of 22 December 1717"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/00_abstract.md",
+          "line_sha256": "71c726625606e61ee275042ef1dc8a73a7f5636742cb518fcd00271b681542a6",
+          "count": 1
+        },
+        {
+          "path": "docs/manuscript/01_introduction.md",
+          "line_sha256": "c4eff3991e281949a3ac6d2174cb94aeafbe0822a4710e805d25f9732622510e",
+          "count": 1
+        },
+        {
+          "path": "docs/manuscript/01_introduction.md",
+          "line_sha256": "858e81cf1d24e7c3b478c561bcde297ff1f8c118b1d20468c9670a6cad712c86",
+          "count": 1
+        },
+        {
+          "path": "docs/manuscript/02a_newtonian_standard.md",
+          "line_sha256": "40dc390abd811c5ce8e140a426b233036ff4705bd06f879d45cc65d0602f96cb",
+          "count": 1
+        },
+        {
+          "path": "docs/manuscript/02a_newtonian_standard.md",
+          "line_sha256": "519d571c057c76dcf57b233bda953204737ee767f003bd239e34c4627d79f027",
+          "count": 1
+        },
+        {
+          "path": "docs/manuscript/03b_los_and_fourfold_vision.md",
+          "line_sha256": "7d0c271aa8f6bd2e84a32bcd7b87f380595b0f858096ae42800834eef57c8d3c",
+          "count": 1
+        },
+        {
+          "path": "docs/manuscript/05a_atlantic_crucible.md",
+          "line_sha256": "4986bb7c1eef37f7654a927224f22654bb2a523cc16dab57caa0959f3993e418",
+          "count": 1
+        },
+        {
+          "path": "docs/manuscript/05a_atlantic_crucible.md",
+          "line_sha256": "fbfb0701566a2bfd96154b8c20e90dc114b506e12c3df97d9edd4130ce26c48c",
+          "count": 1
+        },
+        {
+          "path": "docs/manuscript/05c_transatlantic_gresham.md",
+          "line_sha256": "809872d21b6683a75681ecc09c4458e8f3d4f944b35c1d384a67dc9bed42826a",
+          "count": 1
+        },
+        {
+          "path": "docs/manuscript/05c_transatlantic_gresham.md",
+          "line_sha256": "9746419da3a2ae673d489503cc9cc0b0f9558c16688f87334e50cb0092a19467",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "us-total-gold-stock-end-1949",
+      "kind": "number",
+      "value": "21828",
+      "source": "Approximate metric tonnes of total US gold stock at year-end 1949",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "$24,563 million / ($35 per fine troy ounce) × 31.1034768 grams per troy ounce / 1,000,000 grams per tonne ≈ 21,828.42 tonnes.",
+      "primary_sources": [
+        {
+          "href": "https://www2.census.gov/library/publications/1950/compendia/statab/71ed/1950-06.pdf",
+          "locator": "Printed p. 386, table 429, 1949, total gold stock, dollars in millions"
+        },
+        {
+          "href": "https://www.nist.gov/system/files/documents/2017/05/09/Precious-Metals-Conversion-Information-march2015.pdf",
+          "locator": "Troy Weight, ozt conversion"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05d_absolute_fiat_void.md",
+          "line_sha256": "ab8409fceef0f144bef6a50faacfa6a9ad00756532092d280f4a0330b8b33e03",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "us-total-gold-stock-end-july-1971",
+      "kind": "number",
+      "value": "9289",
+      "source": "Approximate metric tonnes of total US gold stock at end-July 1971",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "$10,453 million / ($35 per fine troy ounce) × 31.1034768 grams per troy ounce / 1,000,000 grams per tonne ≈ 9,289.28 tonnes.",
+      "primary_sources": [
+        {
+          "href": "https://fraser.stlouisfed.org/files/docs/publications/FRB/1970s/frb_101971.pdf",
+          "locator": "October 1971, p. A-77, table 4, 1971 July, total gold stock, dollars in millions"
+        },
+        {
+          "href": "https://www.federalreservehistory.org/essays/gold-convertibility-ends",
+          "locator": "Gold convertibility at $35 per ounce before the August 1971 suspension"
+        },
+        {
+          "href": "https://www.nist.gov/system/files/documents/2017/05/09/Precious-Metals-Conversion-Information-march2015.pdf",
+          "locator": "Troy Weight, ozt conversion"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05d_absolute_fiat_void.md",
+          "line_sha256": "ab8409fceef0f144bef6a50faacfa6a9ad00756532092d280f4a0330b8b33e03",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "treasury-statutory-gold-book-price",
+      "kind": "number",
+      "value": "42.22",
+      "source": "US dollars per fine troy ounce at the rounded statutory United States Treasury gold book rate",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Statutory $42 and two-ninths is approximately $42.22.",
+      "primary_sources": [
+        {
+          "href": "https://uscode.house.gov/us/usc/119-136/t31/s5117/",
+          "locator": "31 USC §5117(b), forty-two and two-ninths dollars a fine troy ounce"
+        },
+        {
+          "href": "https://www.federalreserve.gov/faqs/does-the-federal-reserve-own-or-hold-gold.htm",
+          "locator": "Statutory price unchanged since 1973"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05d_absolute_fiat_void.md",
+          "line_sha256": "c2220b06b4556b971c626ab150514516d37e5d737f2a508322b0c6a580dc6fba",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "treasury-gold-holdings-february-2021",
+      "kind": "number",
+      "value": "8133.5",
+      "source": "Approximate metric tonnes of US Treasury gold, February 2021 statement",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "261,498,926.241 fine troy ounces × 31.1034768 grams per troy ounce / 1,000,000 grams per tonne ≈ 8,133.5258 tonnes.",
+      "primary_sources": [
+        {
+          "href": "https://fiscal.treasury.gov/resources/gold-report/21-02",
+          "locator": "February 2021, Total gold, fine troy ounces"
+        },
+        {
+          "href": "https://www.nist.gov/system/files/documents/2017/05/09/Precious-Metals-Conversion-Information-march2015.pdf",
+          "locator": "Troy Weight, ozt conversion"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05d_absolute_fiat_void.md",
+          "line_sha256": "c2220b06b4556b971c626ab150514516d37e5d737f2a508322b0c6a580dc6fba",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "silver-institute-march-2020-ratio",
+      "kind": "number",
+      "value": "127",
+      "source": "Silver Institute report of ounces of silver per ounce of gold on 18 March 2020",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Use the stated Silver Institute market ratio. The report supplies no general cross-benchmark record.",
+      "primary_sources": [
+        {
+          "href": "https://silverinstitute.org/silver-price-rises-us28-00-per-ounce-140-percent-2020-low/",
+          "locator": "6 August 2020 release, first paragraph, 127:1 for 18 March"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "106b0c49b914ca0aa967eeed696dd957ebf906aeed3ab93f1a7217cb23e26504",
+          "count": 1
+        },
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "c9c395b89acfaa4ed5011044712d0cf174edb654fe5e3855524bd7f8da78c375",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

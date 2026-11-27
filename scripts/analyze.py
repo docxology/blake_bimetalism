@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 
 from infrastructure.core.logging.utils import get_logger
-from projects.blake_bimetalism.src.analysis import (
+from src.analysis import (
     MetaStabilityMetrics, 
     compute_illuminated_inversion
 )
@@ -16,20 +16,17 @@ from projects.blake_bimetalism.src.analysis import (
 logger = get_logger("blake_bimetalism.analyze")
 
 
-def main() -> None:
+def main(output_dir: Path | None = None) -> None:
     """
-    Main orchestration step. Reads no inputs, applies baseline historical models 
-    for theoretical mapping, and outputs metadata to the project's output directory.
+    Write the result of a fixed illustrative model to the selected directory.
     """
     logger.info("Starting Blake Bimetallism analysis pipeline...")
     
-    # Ensure output directory exists (template root usually handles this, but safe to verify here too if run standalone locally)
-    script_dir = Path(__file__).parent.resolve()
-    project_dir = script_dir.parent
-    output_dir = project_dir / "output" / "data"
+    if output_dir is None:
+        output_dir = Path(__file__).resolve().parents[1] / "output" / "data"
     output_dir.mkdir(parents=True, exist_ok=True)
     
-    # Compute 1790s bimetallic crisis theoretical baseline
+    # Fixed example inputs, retained for comparisons across versions
     metrics = MetaStabilityMetrics(
         gold_reserves=2000000.0, 
         silver_reserves=40000000.0, 
@@ -45,7 +42,8 @@ def main() -> None:
         "historical_mint_ratio": metrics.mint_ratio,
         "gresham_entropy_gap": entropy_gap,
         "visionary_inversion_gap": inversion,
-        "conclusion": "High prophetic weight systematically reduces dualistic entropy."
+        "evidence_kind": "illustrative_model",
+        "conclusion": "In this example the configured weight scales the assumed ratio gap."
     }
     
     out_file = output_dir / "metastability_results.json"

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from projects.blake_bimetalism.src.viz import (
+from src.viz import (
     render_alchemical_bimetallism,
     render_fourfold_mapping,
     render_gsr_contemporary,

@@ -7,8 +7,8 @@ from __future__ import annotations
 
 import pytest
 
-from projects.blake_bimetalism.src.analysis import MetaStabilityMetrics
-from projects.blake_bimetalism.src.manuscript import ManuscriptBuilder
+from src.analysis import MetaStabilityMetrics
+from src.manuscript import ManuscriptBuilder
 
 
 def _default_metrics() -> MetaStabilityMetrics:

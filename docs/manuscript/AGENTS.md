@@ -6,7 +6,7 @@ description: Architectural specifications for the Blake Bimetallism manuscript p
 
 ## 🎯 Subsystem Overview
 
-The `manuscript/` directory operates entirely on a Zero-Mock textual standard. It is strictly passive storage that is scraped, collated, and rendered by the `template/infrastructure/` layer.
+The `docs/manuscript/` directory operates entirely on a Zero-Mock textual standard. It is strictly passive storage that is scraped, collated, and rendered by the `template/infrastructure/` layer.
 
 ## 🏗️ Technical Constraints
 

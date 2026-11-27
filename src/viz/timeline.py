@@ -23,9 +23,9 @@ def render_timeline(output_path: Path, dark: bool = False) -> None:
         "1792: US Coinage Act\n(Hamilton 15:1)",
         "1797: Bank Restriction\n(Suspension of Specie)",
         "1816: British Coinage Act\n(De jure Gold Standard)",
-        "1821: Peel's Act\nResumption of Specie",
+        "1821: Bank resumes\nCash Payments",
         "1844: Bank Charter Act\n(Peel — Ledger Enclosure)",
-        "1873: 'Crime of '73'\n(US Silver Demonetized)",
+        "1873: 'Crime of '73'\n(Standard Silver Dollar Omitted)",
         "1896: Bryan — Cross of Gold\n(Free Silver Defeated)",
         "2026: Contemporary Resurgence\n(Bimetallic Return)",
     ]
@@ -39,7 +39,7 @@ def render_timeline(output_path: Path, dark: bool = False) -> None:
         "1793: America a Prophecy\n(Orc fires vs. Urizen)",
         "1794: Songs of Experience\n'Mind-forg'd manacles'",
         "1797–1807: The Four Zoas\n(Vala & Urizenic War)",
-        "1804–1820: Jerusalem\n'Allegoric riches'",
+        "1804–1820: Jerusalem\n(Los builds Golgonooza)",
         "1820: Blake plates Jerusalem\n(Final illuminated copy)",
         "1827: Blake dies\n(Engraves Dante to last day)",
     ]

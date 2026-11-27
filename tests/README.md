@@ -1,20 +1,20 @@
-# Test Framework: Blake Bimetallism
+# Tests
 
-The `tests/` directory bounds the computational execution of the Blake Bimetallism metrics. It runs alongside the master `template/tests/` infrastructure but focuses solely on validating the structural and mathematical logic defined in the `src/` directory.
+| Module | Checks |
+|--- |--- |
+| `test_analysis.py` | Absolute ratio gaps, weight bounds, and the designed damping function |
+| `test_analyze_script.py` | Fixed example values, scope label, and repeatable JSON in temporary directories |
+| `test_manuscript.py` | Numeric token formatting and the manuscript builder's designed inputs |
+| `test_historical_claim_ledger.py` | Every registered value appears only on reviewed manuscript lines |
+| `test_viz_figures.py` | Real PNG generation for the seven plotters |
 
-## Architecture
-
-This folder contains `pytest` execution units structurally asserting:
-
-* **`test_analysis.py`**: Validates the mathematical bounds of the Historical Gresham's Law entropy equations and prophetic inversions.
-* **`test_analyze_script.py`**: Verifies that the Deep Orchestrator outputs the `metastability_results.json` correctly mapped to the DAG pipeline.
-* **`test_manuscript.py`**: Verifies the dynamic LaTeX injection bounds against the 20-file (`00_` through `07_conclusion.md`) markdown repository architecture.
-* **`test_viz_figures.py`**: Renders all 7 figures to a real PNG under `tmp_path` and asserts non-trivial output.
-
-### Execution Command
-
-The host template's root pipeline runs these tests at **Stage 03: Run Tests**; no CI workflow is defined in this repository. To trigger them independently, run them from the host template root (the suite imports the project as `projects.blake_bimetalism.*` and depends on the template's `infrastructure` package, so a bare clone of this directory cannot collect them):
+From the project root, prepare the [pinned Template and project environments](../docs/README.md#prepare-test-and-preview).
+The ordinary suite is a local check.
 
 ```bash
-uv run pytest projects/blake_bimetalism/tests/ -v
+PYTHONPATH="$TEMPLATE_ROOT" uv run --frozen --extra dev python -m pytest tests/ -q
 ```
+
+For the coverage check, add `--cov=src`. The project configuration measures
+branches and sets a 90% floor when coverage is enabled. GitHub tracks
+dependency automation. Software coverage measures the executed code paths.

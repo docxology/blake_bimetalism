@@ -6,7 +6,7 @@ an 'Entropy Gap' mimicking structural fragility.
 """
 
 import pytest
-from projects.blake_bimetalism.src.analysis import (
+from src.analysis import (
     MetaStabilityMetrics,
     compute_illuminated_inversion,
     bimetallic_discourse_terms
