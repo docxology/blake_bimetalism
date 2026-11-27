@@ -1,7 +1,7 @@
-# 🤖 AGENTS.md - `projects/blake_bimetalism/scripts/`
+# 🤖 AGENTS.md - `blake_bimetalism/scripts/`
 
 ## 🎯 Directory Overview
-This directory acts as the execution bridge between the `blake_bimetalism` mathematical domain logic (in `src/`) and the root-level 10-stage template DAG pipeline. Agents working here must strictly enforce the **Thin Orchestrator Pattern**.
+This directory acts as the execution bridge between the `blake_bimetalism` mathematical domain logic (in `src/`) and the pinned Template render stages. Agents working here must strictly enforce the **Thin Orchestrator Pattern**.
 
 ## 🏗️ Architecture Rules
 
@@ -10,14 +10,17 @@ This directory acts as the execution bridge between the `blake_bimetalism` mathe
 - Their exclusive purpose is to:
   1. Boot up the logger.
   2. Setup the output directories (e.g., `../output/data/` or `../output/figures/`).
-  3. Import the heavy-lifting functions from `projects.blake_bimetalism.src`.
+  3. Import the heavy-lifting functions from the project-local `src` package.
   4. Invoke those functions to generate finalized JSONs, PNGs, or PDFs.
-  5. Save the output to disk for the next DAG stage to ingest.
+  5. Save the output to disk for the Template render stages to read.
 
-### 2. DAG Execution Interface
-- These scripts are automatically invoked during Stage 3: **Project Analysis** (`02_run_analysis.py`) of the root 10-stage pipeline.
-- The root orchestrator expects these scripts to exit with code `0`. If any script here fails, the entire manuscript PDF compilation is aborted.
+### 2. Preparation and render
+- Run the preparation modules from the project root before invoking Template Stages 03 and 04.
+- The analysis and figures use the tracked example inputs. External inputs follow separate source and custody requirements.
 
 ### 3. File Responsibilities
 - `analyze.py`: Ingests the `MetaStabilityMetrics` class from `src/analysis.py` to serialize the "Gresham Entropy Gap" and "Visionary Inversion Gap" metrics into `output/data/metastability_results.json`.
 - `generate_figures.py`: Ingests the 7 mathematical rendering endpoints from `src/figures.py` and actively writes their PNG/PDF visual outputs to `output/figures/`.
+
+Run preparation as local modules from the project root using the pinned
+Template source on `PYTHONPATH`. See the [preparation guide](README.md).

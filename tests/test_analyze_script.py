@@ -10,17 +10,14 @@ from pathlib import Path
 
 import pytest
 
-from projects.blake_bimetalism.scripts.analyze import main
+from scripts.analyze import main
 
 
 def test_main_writes_expected_keys(tmp_path: Path) -> None:
     """main() writes a JSON file with the expected result keys."""
-    # Run main in the real project tree — it writes to projects/blake_bimetalism/output/data/
-    main()
+    main(tmp_path)
 
-    out_file = (
-        Path(__file__).parent.parent / "output" / "data" / "metastability_results.json"
-    )
+    out_file = tmp_path / "metastability_results.json"
     assert out_file.exists(), f"Output file not found at {out_file}"
 
     with out_file.open() as f:
@@ -30,16 +27,15 @@ def test_main_writes_expected_keys(tmp_path: Path) -> None:
     assert "historical_mint_ratio" in data
     assert "gresham_entropy_gap" in data
     assert "visionary_inversion_gap" in data
+    assert data["evidence_kind"] == "illustrative_model"
     assert "conclusion" in data
 
 
-def test_main_writes_correct_values() -> None:
+def test_main_writes_correct_values(tmp_path: Path) -> None:
     """main() produces numerically correct output from the hardcoded inputs."""
-    main()
+    main(tmp_path)
 
-    out_file = (
-        Path(__file__).parent.parent / "output" / "data" / "metastability_results.json"
-    )
+    out_file = tmp_path / "metastability_results.json"
     with out_file.open() as f:
         data = json.load(f)
 
@@ -51,16 +47,14 @@ def test_main_writes_correct_values() -> None:
     assert isinstance(data["visionary_inversion_gap"], float)
 
 
-def test_main_is_idempotent() -> None:
+def test_main_is_idempotent(tmp_path: Path) -> None:
     """Calling main() twice produces the same output file."""
-    main()
-    out_file = (
-        Path(__file__).parent.parent / "output" / "data" / "metastability_results.json"
-    )
+    main(tmp_path)
+    out_file = tmp_path / "metastability_results.json"
     with out_file.open() as f:
         first = json.load(f)
 
-    main()
+    main(tmp_path)
     with out_file.open() as f:
         second = json.load(f)
 

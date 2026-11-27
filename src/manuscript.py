@@ -7,7 +7,7 @@ assembled manuscript sources, injecting mathematical parameters directly into La
 from typing import Any
 from infrastructure.core.logging.utils import get_logger
 
-from projects.blake_bimetalism.src.analysis import MetaStabilityMetrics, compute_illuminated_inversion
+from .analysis import MetaStabilityMetrics, compute_illuminated_inversion
 
 logger = get_logger(__name__)
 

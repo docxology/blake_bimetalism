@@ -1,14 +1,5 @@
-"""
-Gold-to-Silver Ratio (GSR) Contemporary Visualization (2010–2026).
+"""Illustrative gold-to-silver ratios and Fed assets with scenario markers."""
 
-Renders the empirical GSR trajectory from 2010 through Q1 2026, annotating
-structurally significant events: COVID panic peak (125.45:1, March 2020),
-Silver Squeeze (February 2021), G7 Russian reserve freeze (March 2022),
-BRICS+ Johannesburg summit (August 2023), and the silver all-time nominal
-high / GSR floor (January 2026). Includes a secondary panel showing the
-Fed balance sheet expansion as a fiat-expansion proxy.
-Supports the Eq. gsr_modernity formalism in 05f_contemporary_metal_resurgence.md.
-"""
 import matplotlib.pyplot as plt
 import numpy as np
 from pathlib import Path
@@ -17,14 +8,8 @@ from .core import COLORS, MIN_FONT, apply_style, default_legend, save_and_close,
 
 
 def render_gsr_contemporary(output_path: Path, dark: bool = False) -> None:
-    """Renders the contemporary Gold-to-Silver Ratio (2010–2026) with Blakean annotations
-    and a secondary Fed balance-sheet expansion panel.
-
-    Data sourced from LBMA monthly benchmark averages and Silver Institute
-    World Silver Survey 2025 / World Gold Council Gold Demand Trends 2024.
-    Monthly approximations used for illustrative scholarly visualization.
-    """
-    # ── Primary GSR data ──────────────────────────────────────────────────────
+    """Plot embedded approximate knots, reference ratios, and a 2026 scenario."""
+    # The retained arrays have mixed intervals and no dated benchmark ledger.
     years = [
         2010.0, 2011.0, 2011.5, 2012.0, 2013.0, 2014.0, 2015.0,
         2016.0, 2017.0, 2018.0, 2019.0,
@@ -69,7 +54,7 @@ def render_gsr_contemporary(output_path: Path, dark: bool = False) -> None:
 
     # Fiat expansion shading
     ax.axvspan(2020.0, 2021.0, alpha=0.14, color=COLORS['orc_fire'], zorder=0,
-               label='Maximum Fiat Expansion (Fed: $4.2T → $9.0T)')
+               label='2020–2021 context window')
 
     # Reference lines
     ax.axhline(y=15.21, color=COLORS['gold_light'], linestyle=':', linewidth=1.6, alpha=0.55)
@@ -80,31 +65,32 @@ def render_gsr_contemporary(output_path: Path, dark: bool = False) -> None:
     ax.text(2024.5, 14.0, "Bryan's 16:1 Free Silver",
             color=COLORS['eden'], fontsize=MIN_FONT - 1, alpha=0.60, fontstyle='italic')
 
-    # GSR main line
-    ax.plot(years_arr, gsr_arr,
+    historical = years_arr < 2026
+    scenario = years_arr >= 2025.75
+    ax.plot(years_arr[historical], gsr_arr[historical],
             color=COLORS['silver_light'], linewidth=3.2, zorder=4,
-            label='Gold-to-Silver Ratio (monthly approx.)')
-    ax.fill_between(years_arr, gsr_arr, 15.21,
-                    where=(gsr_arr > 15.21), interpolate=True,
-                    color=COLORS['border'], alpha=0.22)
+            marker='.', label='Embedded approximate ratio knots')
+    ax.plot(years_arr[scenario], gsr_arr[scenario],
+            color=COLORS['chart_yellow'], linewidth=2.4, linestyle='--',
+            marker='D', zorder=4, label='2026 illustrative scenario')
 
     # Zone bands
     ax.axhspan( 0,  60, alpha=0.07, color=COLORS['chart_yellow'])
     ax.axhspan(85, 135, alpha=0.07, color=COLORS['orc_fire'])
-    ax.text(2024.5, 30, 'Bimetallic\nEquilibrium Zone',
+    ax.text(2024.5, 30, 'Illustrative\nLower Band',
             ha='center', va='center', fontsize=MIN_FONT, color=COLORS['chart_yellow'],
             alpha=0.85, fontstyle='italic')
-    ax.text(2010.8, 113, 'Urizenic\nOverextension',
+    ax.text(2010.8, 113, 'Illustrative\nUpper Band',
             ha='center', va='center', fontsize=MIN_FONT, color=COLORS['orc_fire'],
             alpha=0.85, fontstyle='italic')
 
     # Event annotations
     events = [
-        (2020.25, 125.45, COLORS['orc_fire'],       'COVID Panic Peak\n125.45:1 (Mar 2020)',     'right', -0.20),
+        (2020.25, 125.45, COLORS['orc_fire'],       'COVID-era illustrative knot\n(2020)',     'right', -0.20),
         (2021.0,   69.0,  COLORS['urizenic_blue'],  'Silver Squeeze\n(Feb 2021)',                'left',   0.05),
-        (2022.25,  80.0,  COLORS['generation'],     'G7 Freezes Russia\n$300B (Mar 2022)',       'left',   0.05),
+        (2022.25,  80.0,  COLORS['generation'],     'Russian reserve freeze\n(2022 context)',       'left',   0.05),
         (2023.5,   79.0,  COLORS['accent_violet'],  'BRICS+ Summit\nJohannesburg (Aug 2023)',    'right', -0.18),
-        (2026.08,  46.0,  COLORS['chart_yellow'],   'Projected GSR Floor ~46:1\nAg Milestone ~$121/oz (Jan 2026)', 'left', 0.05),
+        (2026.08,  46.0,  COLORS['chart_yellow'],   '2026 scenario knot\n46:1 illustration', 'left', 0.05),
     ]
     for (xv, yv, col, label, ha, xoff) in events:
         ax.axvline(x=xv, color=col, linestyle='--', alpha=0.65, linewidth=1.8, zorder=3)
@@ -122,7 +108,7 @@ def render_gsr_contemporary(output_path: Path, dark: bool = False) -> None:
         )
 
     ax.set_title(
-        'Gold-to-Silver Ratio (2010–2026): From Fiat Panic to Industrial Rebalancing',
+        'Illustrative Gold-to-Silver Ratios and Federal Reserve Assets (2010–2026)',
         color='white' if dark else 'black', fontsize=26, fontweight='bold', fontfamily='serif', pad=22,
     )
     ax.set_ylabel('Ounces of Silver per Ounce of Gold (GSR)',
@@ -136,9 +122,11 @@ def render_gsr_contemporary(output_path: Path, dark: bool = False) -> None:
 
     # ── Bottom panel: Fed balance sheet ──────────────────────────────────────
     ax2.set_facecolor(COLORS['background'])
-    ax2.fill_between(fed_years, fed_bs, color=COLORS['orc_fire'], alpha=0.25)
-    ax2.plot(fed_years, fed_bs, color=COLORS['orc_fire'], linewidth=3,
-             marker='D', markersize=6, label='Fed Total Assets ($T USD)')
+    ax2.fill_between(fed_years[:-1], fed_bs[:-1], color=COLORS['orc_fire'], alpha=0.25)
+    ax2.plot(fed_years[:-1], fed_bs[:-1], color=COLORS['orc_fire'], linewidth=3,
+             marker='D', markersize=6, label='Embedded annual approximations ($T)')
+    ax2.plot(fed_years[-2:], fed_bs[-2:], color=COLORS['chart_yellow'], linewidth=2.4,
+             linestyle='--', marker='D', markersize=6, label='2026 illustrative scenario')
     ax2.axvline(x=2020, color=COLORS['orc_fire'], linestyle=':', alpha=0.7, linewidth=1.5)
     ax2.axvline(x=2022, color=COLORS['generation'], linestyle=':', alpha=0.6, linewidth=1.4)
     ax2.set_ylabel('Fed Balance\nSheet ($T)', color=COLORS['text_light'] if dark else 'black',
@@ -151,10 +139,9 @@ def render_gsr_contemporary(output_path: Path, dark: bool = False) -> None:
     ax2.tick_params(colors=COLORS['text_light'] if dark else 'black', labelsize=MIN_FONT)
     default_legend(ax2, loc='upper left')
 
-    # Equation + source footnote
+    # Evidence scope
     ax2.text(0.01, 0.04,
-             "GSR(t) = P_Au(t) / P_Ag(t)  [Eq. gsr_modernity]  ·  "
-             "Source: 2010–25 LBMA; 2026: Resurgence Milestone Portfolio Prediction",
+             "Embedded approximate knots; line segments interpolate. Dashed series: scenario.",
              transform=ax2.transAxes, fontsize=MIN_FONT - 1, color=COLORS['text_muted'],
              va='bottom', ha='left', fontstyle='italic')
 

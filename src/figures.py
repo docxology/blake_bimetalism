@@ -9,7 +9,7 @@ from infrastructure.core.logging.utils import get_logger
 logger = get_logger(__name__)
 logger.debug("Importing programmatic figure rendering engine.")
 
-from projects.blake_bimetalism.src.viz import (
+from .viz import (
     render_timeline,
     render_fourfold_mapping,
     render_alchemical_bimetallism,

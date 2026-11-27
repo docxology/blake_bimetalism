@@ -1,4 +1,4 @@
-# 🤖 AGENTS.md - `projects/blake_bimetalism/src/`
+# 🤖 AGENTS.md - `blake_bimetalism/src/`
 
 ## 🎯 Directory Overview
 
@@ -9,7 +9,7 @@ This directory contains the core mathematical, topological, and quantitative bus
 ### 1. Mathematical Rigor & Zero-Mock Policy
 
 - The models implemented here (such as the calculations backing Gresham's Law visualizations or bimetallic ratio divergences) MUST not be stubbed or dummied. They reflect verifiable calculations based on 18th and 19th-century historical monetary datasets (e.g., Hamilton's 1792 ratio vs. Newton's 1717 ratio).
-- All functions declared here are strictly unit-tested in the `/projects/blake_bimetalism/tests/` directory under absolute Zero-Mock assertions.
+- The local tests exercise configured arithmetic and figure generation in `tests/` under absolute Zero-Mock assertions.
 
 ### 2. The `src/viz/` Graphics Engine
 

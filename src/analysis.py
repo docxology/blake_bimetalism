@@ -12,7 +12,7 @@ logger = get_logger(__name__)
 
 @dataclass
 class MetaStabilityMetrics:
-    """Historical valuation metrics reflecting Gresham's structural divide."""
+    """Inputs to the project's illustrative comparison of market and mint ratios."""
     gold_reserves: float
     silver_reserves: float
     market_ratio: float
@@ -21,17 +21,14 @@ class MetaStabilityMetrics:
     @property
     def gresham_entropy_gap(self) -> float:
         """
-        Quantifies the divergence between actual market ratios and 
-        rigid mint ratios—simulating the entropic collapse Blake critiques
-        in static material dualism (Urizenic fragmentation).
+        Return the absolute difference between the supplied ratios.
         """
         return abs(self.market_ratio - self.mint_ratio)
 
 
 def compute_illuminated_inversion(metrics: MetaStabilityMetrics, prophetic_weight: float = 0.5) -> float:
     """
-    Simulates Blake's Prophetic Inversion resolving dualistic instability.
-    Applies the prophetic weight as a damping factor scaling the Gresham entropy gap.
+    Scale the illustrative ratio gap by one minus the supplied weight.
     """
     logger.debug(f"Computing illuminated inversion with prophetic_weight={prophetic_weight}")
     if prophetic_weight < 0 or prophetic_weight > 1.0:
