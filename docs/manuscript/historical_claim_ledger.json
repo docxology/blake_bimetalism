@@ -40,7 +40,7 @@
         },
         {
           "path": "docs/manuscript/02a_newtonian_standard.md",
-          "line_sha256": "519d571c057c76dcf57b233bda953204737ee767f003bd239e34c4627d79f027",
+          "line_sha256": "04d96be20eaac731df76ecc17548bf649d8e9305ca66d766babf8de24d055140",
           "count": 1
         },
         {
@@ -196,6 +196,46 @@
         {
           "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
           "line_sha256": "c9c395b89acfaa4ed5011044712d0cf174edb654fe5e3855524bd7f8da78c375",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "bank-coin-and-bullion-end-august-1730",
+      "kind": "number",
+      "value": "2207077",
+      "source": "Pounds sterling in the Bank of England combined coin and bullion asset category at end August 1730",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "primary_sources": [
+        {
+          "href": "https://www.bankofengland.co.uk/-/media/boe/files/quarterly-bulletin/1967/boe-liabilities-and-assets-1696-to-1966.pdf#page=5",
+          "locator": "Table A, Assets, printed p. 3 (PDF page 5), 1730 row and Coin and bullion column"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/02a_newtonian_standard.md",
+          "line_sha256": "04d96be20eaac731df76ecc17548bf649d8e9305ca66d766babf8de24d055140",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "blake-newton-tate-impression-date",
+      "kind": "number",
+      "value": "1805",
+      "source": "Approximate impression date of Tate’s Newton by William Blake",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "primary_sources": [
+        {
+          "href": "https://www.metmuseum.org/exhibitions/listings/2001/william-blake",
+          "locator": "Exhibition checklist, Newton, 1795/ca.1805, Tate"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/02a_newtonian_standard.md",
+          "line_sha256": "36e48920f2fd89821f24e5664fb725fae04992c3fcb795585f2dda9ad562dca5",
           "count": 1
         }
       ]
