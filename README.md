@@ -10,6 +10,7 @@
 [danielarifriedman.com/papers/2026_Bimetalism](https://danielarifriedman.com/papers/2026_Bimetalism/).
 This repository holds the source that builds the paper. It was created after
 that version was published, so its text may differ from the published record. See [CITATION.cff](CITATION.cff) to cite it.
+License: [CC BY 4.0](LICENSE).
 
 This manuscript reads British and American monetary history alongside Blake's
 work on abstraction, imagination and value. The numerical examples explore
