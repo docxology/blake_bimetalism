@@ -14,7 +14,7 @@ citations, designed models, and literary comparisons have distinct evidentiary r
 
 ### British Financial Architecture (1558–1816)
 - `02a_newtonian_standard.md`: Analyzes Isaac Newton's 1717 ratio (15.21:1) and the structural overvaluation of gold.
-- `02b_gresham_entropy.md`: Introduces Gresham's Law as the a metaphor for incentives under assumed market and mint ratios.
+- `02b_gresham_entropy.md`: Introduces Gresham's Law as a metaphor for incentives under assumed market and mint ratios.
 - `02c_bank_restriction_1797.md`: The 1797 suspension of specie payment and the psychological shock of unbacked paper.
 - `02d_bullionist_controversy.md`: The Bullionist debates (Ricardo, Thornton) over the measurement of value.
 
