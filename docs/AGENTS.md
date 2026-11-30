@@ -1,8 +1,8 @@
-# 🤖 AGENTS.md - `blake_bimetalism/doc/`
+# 🤖 AGENTS.md - `blake_bimetalism/docs/`
 
 ## 🎯 Directory Overview
 
-This directory acts as the central Reference Hub for the `blake_bimetalism` manuscript architecture. Any autonomous agents modifying the primary manuscript or root pipeline MUST adhere to the index documented in `./doc/README.md`.
+This directory acts as the central Reference Hub for the `blake_bimetalism` manuscript architecture. Any autonomous agents modifying the primary manuscript or root pipeline MUST adhere to the [documentation index](README.md).
 
 ## 🏗️ Architecture Rules
 
