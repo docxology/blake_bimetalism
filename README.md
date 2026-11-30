@@ -2,6 +2,15 @@
 
 *William Blake, Bimetallic Meta-stability, and the Architecture of Value*
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.19335195.svg)](https://doi.org/10.5281/zenodo.19335195)
+
+**Published paper:** version v1 (2026-04-03),
+[10.5281/zenodo.19335196](https://doi.org/10.5281/zenodo.19335196); all versions:
+[10.5281/zenodo.19335195](https://doi.org/10.5281/zenodo.19335195). Read it online at
+[danielarifriedman.com/papers/2026_Bimetalism](https://danielarifriedman.com/papers/2026_Bimetalism/).
+This repository holds the source that builds the paper, and its manuscript has
+been revised since that version. See [CITATION.cff](CITATION.cff) to cite it.
+
 This manuscript reads British and American monetary history alongside Blake's
 work on abstraction, imagination and value. The numerical examples explore
 assumed ratios and tensions within designed models. The contemporary and
