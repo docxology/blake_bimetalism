@@ -1,0 +1,47 @@
+name: tests
+
+# Offline test suite only: arithmetic, manuscript token, claim ledger and figure
+# tests. Pandoc, pandoc-crossref and XeLaTeX rendering stay in the pinned
+# Template and are not run here. No secrets, no deploy, no schedule.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The tests import `infrastructure` from this exact public Template revision
+  # (see docs/README.md, "Prepare, test, and preview").
+  TEMPLATE_REVISION: 87704feae0a4490ef7dad9c931d268e8c30273c2
+  MPLBACKEND: Agg
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Outside the project tree so the Template is never mistaken for project content.
+      TEMPLATE_ROOT: ${{ github.workspace }}/../template
+    steps:
+      - name: Check out project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+      - name: Check out pinned public Template
+        run: |
+          git init -q "$TEMPLATE_ROOT"
+          git -C "$TEMPLATE_ROOT" fetch --depth 1 https://github.com/docxology/template.git "$TEMPLATE_REVISION"
+          git -C "$TEMPLATE_ROOT" checkout --detach FETCH_HEAD
+          test "$(git -C "$TEMPLATE_ROOT" rev-parse HEAD)" = "$TEMPLATE_REVISION"
+      - name: Install uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+      - name: Install locked dependencies
+        # uv reads .python-version (3.15) and provisions that interpreter.
+        run: uv sync --locked --extra dev
+      - name: Run tests
+        run: PYTHONPATH="$TEMPLATE_ROOT" uv run --locked --extra dev python -m pytest tests/ -q
