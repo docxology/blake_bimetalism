@@ -279,6 +279,27 @@
           "count": 1
         }
       ]
+    },
+    {
+      "claim_id": "federal-reserve-banks-total-assets-march-2020",
+      "kind": "number",
+      "value": "4.24",
+      "source": "Approximate US dollars in trillions of consolidated Federal Reserve Bank total assets on 4 March 2020",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "4,241,507 million US dollars ÷ 1,000,000 million dollars per trillion, rounded to two decimals.",
+      "primary_sources": [
+        {
+          "href": "https://www.federalreserve.gov/releases/h41/20200305/h41.htm#t12r25",
+          "locator": "5 March 2020 H.4.1 release, table 4, Consolidated Statement of Condition of All Federal Reserve Banks, Total assets row, Wednesday 4 March 2020 column (millions of dollars)"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "aa9dc1217e5ce5c4eafad54c39ca272f1c2f67fe9e0b2454d801b8fa0109f3b0",
+          "count": 1
+        }
+      ]
     }
   ]
 }
