@@ -239,6 +239,46 @@
           "count": 1
         }
       ]
+    },
+    {
+      "claim_id": "bank-circulation-february-1797",
+      "kind": "number",
+      "value": "9674780",
+      "source": "Pounds sterling in the Bank of England circulation column for 28 February 1797, as tabulated by Charles Fenn in 1837",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "primary_sources": [
+        {
+          "href": "https://s3.amazonaws.com/escoe-website/wp-content/uploads/2018/10/15174822/Fenn-on-the-Funds-1st-Edition-1837.pdf#page=127",
+          "locator": "Printed p. 123 (PDF page 127), table of Bank of England liabilities and assets, 28 February 1797 row, Circulation column"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/02c_bank_restriction_1797.md",
+          "line_sha256": "d1624bfab60c8185263431ea8764131fe7c58d339e61d3ac6cee8344ff16796f",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "bank-bullion-february-1797",
+      "kind": "number",
+      "value": "1086170",
+      "source": "Pounds sterling in the Bank of England bullion column for 28 February 1797, as tabulated by Charles Fenn in 1837",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "primary_sources": [
+        {
+          "href": "https://s3.amazonaws.com/escoe-website/wp-content/uploads/2018/10/15174822/Fenn-on-the-Funds-1st-Edition-1837.pdf#page=127",
+          "locator": "Printed p. 123 (PDF page 127), table of Bank of England liabilities and assets, 28 February 1797 row, Bullion column"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/02c_bank_restriction_1797.md",
+          "line_sha256": "d1624bfab60c8185263431ea8764131fe7c58d339e61d3ac6cee8344ff16796f",
+          "count": 1
+        }
+      ]
     }
   ]
 }
