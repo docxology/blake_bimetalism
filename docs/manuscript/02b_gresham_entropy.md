@@ -11,7 +11,7 @@ To illustrate this pressure, let the statutory mint ratio $M$ and the market rat
 M - c < R < M + c
 \end{equation}
 
-When the market quotes fewer units of silver per unit of gold than the mint does, each unit of silver buys more gold on the market. If that difference exceeds costs ($R < M - c$), silver is undervalued at the mint. Arbitrageurs mathematically optimize their portfolios by melting down full-weight silver coins—the "Lunar Flux"—and exporting the bullion to France, India, or the Far East, where its elemental weight commands a higher purchasing power. Newton identified Asian demand as one reason bullion was exported from Europe and noted the rise in bullion prices when ships loaded for the East Indies [@newton1717mint]. The incentive favoured melting full-weight silver, while light or worn silver could still circulate at face value.
+When the market quotes fewer units of silver per unit of gold than the mint does, each unit of silver buys more gold on the market. If that difference exceeds costs ($R < M - c$), silver is undervalued at the mint. Arbitrageurs can profit by melting down full-weight silver coins—the "Lunar Flux"—and exporting the bullion to markets where silver buys more gold. Newton identified Asian demand as one reason bullion was exported from Europe and noted the rise in bullion prices when ships loaded for the East Indies [@newton1717mint]. The incentive favoured melting full-weight silver, while light or worn silver could still circulate at face value.
 
 ## Del Mar's Historiographic Reading of the Bimetallic Marriage
 
