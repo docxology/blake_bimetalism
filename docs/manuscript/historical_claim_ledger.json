@@ -409,6 +409,174 @@
           "count": 1
         }
       ]
+    },
+    {
+      "claim_id": "silver-survey-cumulative-deficit-2021-2024",
+      "kind": "number",
+      "value": "678",
+      "source": "Million troy ounces of cumulative global silver market deficit from 2021 through 2024",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Use the rounded combined deficit directly reported for 2021–2024 in the 2025 survey release.",
+      "primary_sources": [
+        {
+          "href": "https://silverinstitute.org/silver-industrial-demand-reached-a-record-680-5-moz-in-2024/",
+          "locator": "16 April 2025 World Silver Survey release, opening paragraphs on the four-year cumulative deficit"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "9e938f162af1fb2ae0f4a8a12f4f2e938fdf7e4be864194e13453117337c20db",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "gold-demand-official-sector-2022-2023-edition",
+      "kind": "number",
+      "value": "1082",
+      "source": "Tonnes of estimated 2022 net gold demand by central banks and other institutions in the World Gold Council’s 2023 edition",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "The report’s narrative rounds its table estimate of 1,081.9 tonnes to 1,082 tonnes.",
+      "primary_sources": [
+        {
+          "href": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2023/central-banks",
+          "locator": "Central banks, Central banks and other institutions row, 2022 column and record-year discussion"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "fc8bed0118ecc94a0f8bff45a4b66a5e53ebfc31ca3bfd7eb18fd9b4d9ef4547",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "gold-demand-official-sector-2023-2023-edition",
+      "kind": "number",
+      "value": "1037",
+      "source": "Tonnes of estimated 2023 net gold demand by central banks and other institutions in the World Gold Council’s 2023 edition",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "The report’s narrative rounds its table estimate of 1,037.4 tonnes to 1,037 tonnes.",
+      "primary_sources": [
+        {
+          "href": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2023/central-banks",
+          "locator": "Central banks, Central banks and other institutions row, 2023 column and annual net demand discussion"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "fc8bed0118ecc94a0f8bff45a4b66a5e53ebfc31ca3bfd7eb18fd9b4d9ef4547",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "peoples-bank-china-gold-reported-2023-addition",
+      "kind": "number",
+      "value": "225",
+      "source": "Tonnes added to People’s Bank of China gold reserves in 2023 as reported in the World Gold Council’s full-year review",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Use the stated increase in reported gold reserves over 2023.",
+      "primary_sources": [
+        {
+          "href": "https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2023/central-banks",
+          "locator": "Central banks, discussion of reported People’s Bank of China gold reserve additions in 2023"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "fc8bed0118ecc94a0f8bff45a4b66a5e53ebfc31ca3bfd7eb18fd9b4d9ef4547",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "repo-immobilized-russian-sovereign-assets-september-2023",
+      "kind": "number",
+      "value": "280",
+      "source": "Estimated billions of US dollars of Russian sovereign assets mapped by the REPO Task Force in September 2023",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Use the approximate total in the task force asset mapping exercise.",
+      "primary_sources": [
+        {
+          "href": "https://home.treasury.gov/news/press-releases/jy1716",
+          "locator": "7 September 2023 REPO Deputies Meeting readout, paragraph describing mapped immobilized sovereign assets"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "19c89f357abd5d222bfcd67752d3fa5d45695f2c92a21436833a335de2475e5b",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "atlantic-council-cbdc-exploration-countries-march-2024",
+      "kind": "number",
+      "value": "134",
+      "source": "Countries exploring central bank digital currencies in the Atlantic Council’s 14 March 2024 snapshot",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Use the country count from the dated announcement of the tracker results.",
+      "primary_sources": [
+        {
+          "href": "https://www.atlanticcouncil.org/blogs/econographics/cbdcs-will-need-to-work-across-borders-here-are-the-models-exploring-how-to-do-it/",
+          "locator": "14 March 2024 Econographics article, opening paragraph reporting CBDC Tracker findings"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "92c04f8dd5f35937135146fa6e0ad703e7cd042c6d2d9f9b220c081e9dc5400c",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "atlantic-council-cbdc-exploration-gdp-share-march-2024",
+      "kind": "number",
+      "value": "98%",
+      "source": "Global GDP share represented by countries exploring central bank digital currencies in the Atlantic Council’s 14 March 2024 snapshot",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Use the share of global GDP reported alongside the country count.",
+      "primary_sources": [
+        {
+          "href": "https://www.atlanticcouncil.org/blogs/econographics/cbdcs-will-need-to-work-across-borders-here-are-the-models-exploring-how-to-do-it/",
+          "locator": "14 March 2024 Econographics article, opening paragraph reporting CBDC Tracker findings"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "92c04f8dd5f35937135146fa6e0ad703e7cd042c6d2d9f9b220c081e9dc5400c",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "digital-yuan-cumulative-value-november-2025",
+      "kind": "number",
+      "value": "16.7",
+      "source": "Trillion yuan in cumulative digital yuan transaction value through November 2025",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Use the cumulative value reported as of the end of November 2025.",
+      "primary_sources": [
+        {
+          "href": "https://english.www.gov.cn/news/202512/29/content_WS69526d4ec6d00ca5f9a08511.html",
+          "locator": "29 December 2025 Xinhua report published on the State Council website, closing paragraph on cumulative transactions"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "92c04f8dd5f35937135146fa6e0ad703e7cd042c6d2d9f9b220c081e9dc5400c",
+          "count": 1
+        }
+      ]
     }
   ]
 }
