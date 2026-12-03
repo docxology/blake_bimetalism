@@ -845,6 +845,104 @@
           "count": 1
         }
       ]
+    },
+    {
+      "claim_id": "british-silver-earlier-weight-standard-shillings-per-troy-pound",
+      "kind": "number",
+      "value": "62",
+      "source": "Earlier British silver coin weight standard in shillings per troy pound of standard silver",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "primary_sources": [
+        {
+          "href": "https://www.legislation.gov.uk/ukpga/Geo3/56/68/pdfs/ukpga_18160068_en.pdf#page=2",
+          "locator": "56 Geo. III c. 68, section II, reciting and repealing the earlier weight rule"
+        },
+        {
+          "href": "https://hansard.parliament.uk/Commons/1816-06-07/debates/d8777e73-4d11-4bbd-a730-ce2de9b4bef3/SilverCoinageBill",
+          "locator": "Silver Coinage Bill debate, 7 June 1816, Mr. Pole on the earlier rate"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/04b_coinage_act_1816.md",
+          "line_sha256": "7cdac124a1c5322b58926d275b39cf3b7ac310fca0c2bb3dd1762003b1033515",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "british-silver-1816-mint-rate-shillings-per-troy-pound",
+      "kind": "number",
+      "value": "66",
+      "source": "Number of shillings coined per troy pound of standard silver under the 1816 Act",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "primary_sources": [
+        {
+          "href": "https://www.legislation.gov.uk/ukpga/Geo3/56/68/pdfs/ukpga_18160068_en.pdf#page=3",
+          "locator": "56 Geo. III c. 68, section IV, silver coin weight standard"
+        },
+        {
+          "href": "https://www.legislation.gov.uk/ukpga/Geo3/56/68/pdfs/ukpga_18160068_en.pdf#page=5",
+          "locator": "56 Geo. III c. 68, section IX, minted quantity and the separate amount delivered"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/04b_coinage_act_1816.md",
+          "line_sha256": "7cdac124a1c5322b58926d275b39cf3b7ac310fca0c2bb3dd1762003b1033515",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "british-standard-gold-mint-valuation-whole-pounds",
+      "kind": "number",
+      "value": "46",
+      "source": "Whole-pounds component of the British Mint valuation of one troy pound of standard gold, £46 14s 6d",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "The Mint terms give 934 sovereigns and one ten-shilling piece per 20 troy pounds. Dividing £934.50 by 20 gives £46.725, or £46 14s 6d.",
+      "primary_sources": [
+        {
+          "href": "https://www.legislation.gov.uk/ukpga/Vict/33-34/10/pdfs/ukpga_18700010_en.pdf#page=5",
+          "locator": "Coinage Act 1870, First Schedule note, original Mint indenture"
+        },
+        {
+          "href": "https://www.govinfo.gov/content/pkg/SERIALSET-01548_00_00-086-0317-0000/pdf/SERIALSET-01548_00_00-086-0317-0000.pdf#page=1",
+          "locator": "U.S. Senate Report 317, page 1, calculation per troy pound of standard gold"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/04b_coinage_act_1816.md",
+          "line_sha256": "7cdac124a1c5322b58926d275b39cf3b7ac310fca0c2bb3dd1762003b1033515",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "british-sovereign-standard-gold-fineness-percent",
+      "kind": "number",
+      "value": "91.67%",
+      "source": "Rounded percentage of fine gold by mass in the British standard-gold sovereign",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Twenty-two parts fine gold and two parts alloy make 22/24 of the gross weight fine gold, which rounds to 91.67%.",
+      "primary_sources": [
+        {
+          "href": "https://www.legislation.gov.uk/ukpga/Vict/33-34/10/pdfs/ukpga_18700010_en.pdf#page=5",
+          "locator": "Coinage Act 1870, First Schedule note, original Mint indenture fineness"
+        },
+        {
+          "href": "https://www.govinfo.gov/content/pkg/SERIALSET-01548_00_00-086-0317-0000/pdf/SERIALSET-01548_00_00-086-0317-0000.pdf#page=1",
+          "locator": "U.S. Senate Report 317, pages 1–2, Mint fineness and the alloy fraction"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/04b_coinage_act_1816.md",
+          "line_sha256": "7cdac124a1c5322b58926d275b39cf3b7ac310fca0c2bb3dd1762003b1033515",
+          "count": 1
+        }
+      ]
     }
   ]
 }
