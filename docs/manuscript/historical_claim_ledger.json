@@ -577,6 +577,113 @@
           "count": 1
         }
       ]
+    },
+    {
+      "claim_id": "us-coinage-act-1792-eagle-fine-gold",
+      "kind": "number",
+      "value": "247.5",
+      "source": "Grains of pure gold prescribed for the ten-dollar eagle by the 1792 Coinage Act",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Convert the statutory 247 grains and four eighths of a grain to 247.5 grains of pure gold.",
+      "primary_sources": [
+        {
+          "href": "https://www.govinfo.gov/content/pkg/STATUTE-1/pdf/STATUTE-1-Pg246-3.pdf#page=3",
+          "locator": "1 Stat. 248, section 9, Eagles clause, pure-gold weight"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05a_atlantic_crucible.md",
+          "line_sha256": "4986bb7c1eef37f7654a927224f22654bb2a523cc16dab57caa0959f3993e418",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "us-coinage-act-1792-dollar-fine-silver",
+      "kind": "number",
+      "value": "371.25",
+      "source": "Grains of pure silver prescribed for the dollar by the 1792 Coinage Act",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Convert the statutory 371 grains and four sixteenths of a grain to 371.25 grains of pure silver.",
+      "primary_sources": [
+        {
+          "href": "https://www.govinfo.gov/content/pkg/STATUTE-1/pdf/STATUTE-1-Pg246-3.pdf#page=3",
+          "locator": "1 Stat. 248, section 9, Dollars or Units clause, pure-silver weight"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05a_atlantic_crucible.md",
+          "line_sha256": "4986bb7c1eef37f7654a927224f22654bb2a523cc16dab57caa0959f3993e418",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "british-sovereign-standard-gold-weight-grains",
+      "kind": "number",
+      "value": "123.274",
+      "source": "Rounded total troy-grain weight of the standard-gold British sovereign",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Round the statutory 123.27447 grains of standard gold to 123.274 grains. The total weight includes the alloy.",
+      "primary_sources": [
+        {
+          "href": "https://www.legislation.gov.uk/ukpga/Vict/33-34/10/pdfs/ukpga_18700010_en.pdf#page=5",
+          "locator": "Coinage Act 1870, First Schedule, Sovereign row, standard imperial weight in grains and note on the earlier Mint indenture"
+        },
+        {
+          "href": "https://www.govinfo.gov/content/pkg/SERIALSET-01548_00_00-086-0317-0000/pdf/SERIALSET-01548_00_00-086-0317-0000.pdf#page=1",
+          "locator": "Senate report 317, page 1, original Mint terms and total troy-grain weight of the sovereign"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/04b_coinage_act_1816.md",
+          "line_sha256": "7cdac124a1c5322b58926d275b39cf3b7ac310fca0c2bb3dd1762003b1033515",
+          "count": 1
+        },
+        {
+          "path": "docs/manuscript/04b_coinage_act_1816.md",
+          "line_sha256": "a97e7f12ef28b715b29562352e3be0bb6779344350ce255fbc31948271e15867",
+          "count": 1
+        },
+        {
+          "path": "docs/manuscript/06_discussion.md",
+          "line_sha256": "60d60f8fae21a9c5c93e132e063627cccab940dc9da5c21c698e36e8d4e858da",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "british-sovereign-fine-gold-weight-grains",
+      "kind": "number",
+      "value": "113",
+      "source": "Approximate troy grains of fine gold in the British sovereign",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Multiply the sovereign’s standard weight by its fine-gold fraction of eleven twelfths. The result is about 113.002 grains, or 113 grains rounded to a whole grain.",
+      "primary_sources": [
+        {
+          "href": "https://www.legislation.gov.uk/ukpga/Vict/33-34/10/pdfs/ukpga_18700010_en.pdf#page=5",
+          "locator": "Coinage Act 1870, First Schedule, Sovereign row and Gold standard fineness"
+        },
+        {
+          "href": "https://www.govinfo.gov/content/pkg/SERIALSET-01548_00_00-086-0317-0000/pdf/SERIALSET-01548_00_00-086-0317-0000.pdf#page=2",
+          "locator": "Senate report 317, page 2, troy-grain weight of pure gold per sovereign"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/02d_bullionist_controversy.md",
+          "line_sha256": "b56c0579fc1b7fd3bcb8f6cd25dded7f127b80e275c017e6e4c908f842de654b",
+          "count": 1
+        },
+        {
+          "path": "docs/manuscript/06_discussion.md",
+          "line_sha256": "550742fc62426e536b9a5e57ad6c37c55281919d40b204b6612ed55f6d1ea6d4",
+          "count": 1
+        }
+      ]
     }
   ]
 }
