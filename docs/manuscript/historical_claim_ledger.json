@@ -321,6 +321,94 @@
           "count": 1
         }
       ]
+    },
+    {
+      "claim_id": "lbma-silver-price-high-2021-q1",
+      "kind": "number",
+      "value": "29.585",
+      "source": "First-quarter 2021 silver price high on 1 February in the LBMA quarterly review",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Use the price printed in the Silver 2021 Q1 statistics table.",
+      "primary_sources": [
+        {
+          "href": "https://www.lbma.org.uk/articles/2021-q1-a-slow-start-to-the-year",
+          "locator": "Key Statistics: 2021 Q1 and 2020 Whole Year, Silver 2021 Q1, Price High – 1 Feb row"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "96dc67ae6c32fb9652f55e1b73726b061b9d54b1054f0a1f64d6e48a46c55ad3",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "silver-survey-2024-industrial-demand",
+      "kind": "number",
+      "value": "680.5",
+      "source": "Million troy ounces of global industrial silver demand in 2024",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Use the reported 2024 total for industrial demand.",
+      "primary_sources": [
+        {
+          "href": "https://silverinstitute.org/wp-content/uploads/2025/04/World_Silver_Survey-2025.pdf#page=11",
+          "locator": "World Silver Survey 2025, PDF page 11, World Silver Supply & Demand, 2024 column (million ounces), Industrial (total) row"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "9e938f162af1fb2ae0f4a8a12f4f2e938fdf7e4be864194e13453117337c20db",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "silver-survey-2024-photovoltaic-demand",
+      "kind": "number",
+      "value": "197.6",
+      "source": "Million troy ounces of global photovoltaic silver demand in 2024",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Use the reported photovoltaic component of industrial silver demand.",
+      "primary_sources": [
+        {
+          "href": "https://silverinstitute.org/wp-content/uploads/2025/04/World_Silver_Survey-2025.pdf#page=11",
+          "locator": "World Silver Survey 2025, PDF page 11, World Silver Supply & Demand, 2024 column (million ounces), of which photovoltaics row"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "9e938f162af1fb2ae0f4a8a12f4f2e938fdf7e4be864194e13453117337c20db",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "silver-survey-2024-market-deficit",
+      "kind": "number",
+      "value": "148.9",
+      "source": "Million troy ounces of global silver market deficit in 2024",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "A market balance of −148.9 million ounces is a deficit of 148.9 million ounces.",
+      "primary_sources": [
+        {
+          "href": "https://silverinstitute.org/wp-content/uploads/2025/04/World_Silver_Survey-2025.pdf#page=11",
+          "locator": "World Silver Survey 2025, PDF page 11, World Silver Supply & Demand, 2024 column (million ounces), Market Balance row"
+        },
+        {
+          "href": "https://silverinstitute.org/silver-industrial-demand-reached-a-record-680-5-moz-in-2024/",
+          "locator": "16 April 2025 survey release, opening discussion of the 2024 structural market deficit"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "9e938f162af1fb2ae0f4a8a12f4f2e938fdf7e4be864194e13453117337c20db",
+          "count": 1
+        }
+      ]
     }
   ]
 }
