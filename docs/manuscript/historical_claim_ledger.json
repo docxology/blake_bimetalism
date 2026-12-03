@@ -684,6 +684,85 @@
           "count": 1
         }
       ]
+    },
+    {
+      "claim_id": "us-gold-dollar-price-before-january-1934-revaluation",
+      "kind": "number",
+      "value": "20.67",
+      "source": "Approximate US dollars per fine troy ounce of gold at the pre-revaluation statutory parity",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "The 1900 gold dollar contained 25.8 × 0.9 = 23.22 grains of fine gold. Dividing 480 troy grains per ounce by 23.22 yields about 20.67 dollars.",
+      "primary_sources": [
+        {
+          "href": "https://www.govinfo.gov/content/pkg/STATUTE-31/pdf/STATUTE-31-Pg45.pdf",
+          "locator": "Gold Standard Act of 14 March 1900, 31 Stat. 45, section 1, gold dollar weight and fineness"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05d_absolute_fiat_void.md",
+          "line_sha256": "58703e810f356511059b8fc62d312761b10a77145afe423d0677c68d6ea0632f",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "us-gold-price-increase-january-1934",
+      "kind": "number",
+      "value": "69%",
+      "source": "Approximate increase in the statutory US dollar price of gold from the old parity to the January 1934 revaluation",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "The 1900 and 1934 weights imply about 20.6718346 and exactly 35 dollars per fine troy ounce. Dividing the new price by the old and subtracting one gives a 69.3125% increase.",
+      "primary_sources": [
+        {
+          "href": "https://www.govinfo.gov/content/pkg/STATUTE-31/pdf/STATUTE-31-Pg45.pdf",
+          "locator": "Gold Standard Act of 14 March 1900, 31 Stat. 45, section 1, gold dollar weight and fineness"
+        },
+        {
+          "href": "https://www.govinfo.gov/content/pkg/STATUTE-48/pdf/STATUTE-48-Pg1730.pdf",
+          "locator": "Proclamation 2072 of 31 January 1934, 48 Stat. 1730–1731, operative gold-dollar weight and fineness"
+        },
+        {
+          "href": "https://www.presidency.ucsb.edu/documents/proclamation-2072-fixing-the-weight-the-gold-dollar",
+          "locator": "Proclamation 2072, operative clause fixing the gold dollar at 15 5/21 grains nine-tenths fine"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05d_absolute_fiat_void.md",
+          "line_sha256": "58703e810f356511059b8fc62d312761b10a77145afe423d0677c68d6ea0632f",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "us-fine-gold-per-dollar-decline-january-1934",
+      "kind": "number",
+      "value": "41%",
+      "source": "Approximate decline in fine gold per US dollar at the January 1934 revaluation",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "The gold content of a dollar fell from 23.22 to 96/7 troy grains of pure gold. One minus the new-to-old fine-weight ratio is about 40.9376%, which rounds to 41%.",
+      "primary_sources": [
+        {
+          "href": "https://www.govinfo.gov/content/pkg/STATUTE-31/pdf/STATUTE-31-Pg45.pdf",
+          "locator": "Gold Standard Act of 14 March 1900, 31 Stat. 45, section 1, gold dollar weight and fineness"
+        },
+        {
+          "href": "https://www.govinfo.gov/content/pkg/STATUTE-48/pdf/STATUTE-48-Pg1730.pdf",
+          "locator": "Proclamation 2072 of 31 January 1934, 48 Stat. 1730–1731, operative gold-dollar weight and fineness"
+        },
+        {
+          "href": "https://www.presidency.ucsb.edu/documents/proclamation-2072-fixing-the-weight-the-gold-dollar",
+          "locator": "Proclamation 2072, operative clause fixing the gold dollar at 15 5/21 grains nine-tenths fine"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05d_absolute_fiat_void.md",
+          "line_sha256": "58703e810f356511059b8fc62d312761b10a77145afe423d0677c68d6ea0632f",
+          "count": 1
+        }
+      ]
     }
   ]
 }
