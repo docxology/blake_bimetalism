@@ -763,6 +763,88 @@
           "count": 1
         }
       ]
+    },
+    {
+      "claim_id": "joint-economic-committee-wholesale-index-1866",
+      "kind": "number",
+      "value": "116.3",
+      "source": "United States wholesale price index for 1866 on the series basis 1926 = 100",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "primary_sources": [
+        {
+          "href": "https://fraser.stlouisfed.org/title/relationship-prices-economic-stability-growth-101/fulltext",
+          "locator": "Joint Economic Committee print, Secular Trends section, wholesale index paragraph"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05b_america_prophecy.md",
+          "line_sha256": "5255aeac596c6b522b0792f2c7bb177007793acdf725621a058276a9e3f013ba",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "joint-economic-committee-wholesale-index-1896",
+      "kind": "number",
+      "value": "46.6",
+      "source": "United States wholesale price index for 1896 on the series basis 1926 = 100",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "primary_sources": [
+        {
+          "href": "https://fraser.stlouisfed.org/title/relationship-prices-economic-stability-growth-101/fulltext",
+          "locator": "Joint Economic Committee print, Secular Trends section, wholesale index paragraph"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05b_america_prophecy.md",
+          "line_sha256": "5255aeac596c6b522b0792f2c7bb177007793acdf725621a058276a9e3f013ba",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "sherman-silver-purchase-act-monthly-ounces",
+      "kind": "number",
+      "value": "4.5",
+      "source": "Millions of ounces of silver bullion in the monthly purchase direction under the 1890 act",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "The law states four million five hundred thousand ounces, or so much as may be offered each month, at market price up to its cap.",
+      "primary_sources": [
+        {
+          "href": "https://www.govinfo.gov/content/pkg/STATUTE-26/pdf/STATUTE-26-Pg289.pdf",
+          "locator": "Act of July 14, 1890, ch. 708, 26 Stat. 289, § 1, monthly quantity, available supply and ceiling on unit price"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05b_america_prophecy.md",
+          "line_sha256": "27495519315fc7f738aefd99be947395b032fb0bcc96d6c978e6c9165c2aac98",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "bank-of-england-cash-decline-to-21-february-1797",
+      "kind": "number",
+      "value": "622000",
+      "source": "Cumulative decline in the Bank of England's cash since the start of January, as reviewed on 21 February 1797",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "£409,000 decrease during January plus £213,000 further loss in February through the meeting equals £622,000.",
+      "primary_sources": [
+        {
+          "href": "https://www.bankofengland.co.uk/-/media/boe/files/archive/committee-of-treasury-minutes/1795/1795-1797-book.pdf#page=86",
+          "locator": "Bank of England Archive G8/6, Committee of Treasury minutes for Tuesday 21 February 1797, PDF page 86"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/02c_bank_restriction_1797.md",
+          "line_sha256": "d1624bfab60c8185263431ea8764131fe7c58d339e61d3ac6cee8344ff16796f",
+          "count": 1
+        }
+      ]
     }
   ]
 }
