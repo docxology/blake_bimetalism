@@ -296,7 +296,28 @@
       "manuscript_occurrences": [
         {
           "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
-          "line_sha256": "aa9dc1217e5ce5c4eafad54c39ca272f1c2f67fe9e0b2454d801b8fa0109f3b0",
+          "line_sha256": "c3f90e3a09c58f682e6359deff9576c758b74655bce336ff8c9838fa460e50e0",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "federal-reserve-banks-total-assets-may-2020",
+      "kind": "number",
+      "value": "7037258",
+      "source": "Millions of US dollars in consolidated Federal Reserve Bank total assets on 20 May 2020",
+      "artifact_path": "docs/manuscript/historical_claim_ledger.json",
+      "calculation": "Use the exact total-assets figure in the table’s reported units of millions of US dollars.",
+      "primary_sources": [
+        {
+          "href": "https://www.federalreserve.gov/releases/h41/20200521/h41.htm#t12r26",
+          "locator": "21 May 2020 H.4.1 release, table 4, Consolidated Statement of Condition of All Federal Reserve Banks, Total assets row, Wednesday 20 May 2020 column (millions of dollars)"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05f_contemporary_metal_resurgence.md",
+          "line_sha256": "c3f90e3a09c58f682e6359deff9576c758b74655bce336ff8c9838fa460e50e0",
           "count": 1
         }
       ]
