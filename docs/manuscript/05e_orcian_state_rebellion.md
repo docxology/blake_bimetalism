@@ -23,7 +23,7 @@ Between 2011 and 2026, state legislatures adopted several different measures on 
 | Alabama | SB 130 | 2025 | Requires the state to recognize qualifying specie as legal tender, with voluntary acceptance [@alabama2025legaltender] |
 | Nebraska | LB 1317 | 2024 | Makes state income adjustments on qualifying bullion gains and losses. Excludes CBDCs from the definition of money used in Nebraska tax law [@nebraska2024metals] |
 
-Alabama’s legal-tender bill passed the House [102–0](https://alison.legislature.state.al.us/bill-search#rc595). The vote establishes support for that measure in the Alabama House. Its enacted text governs the state’s treatment of qualifying specie [@alabama2025legaltender].
+The [enrolled Alabama act](https://alison.legislature.state.al.us/files/pdf/SearchableInstruments/2025RS/SB130-enr.pdf#page=3) records House passage on 1 April 2025. Its enacted text governs the state’s treatment of qualifying specie [@alabama2025legaltender].
 
 ## Dismantling the Punitive Tax Architecture of Fiat Enforcement
 
