@@ -2,6 +2,9 @@
 
 The [project roadmap and dated review notes](TODO.md) are retained here.
 
+The [local interface reference](api/README.md) covers command outputs, analysis
+functions, manuscript values, and plotting exports.
+
 The [manuscript](manuscript/README.md) pairs a historical account of British
 and American monetary standards with a reading of William Blake. The historical
 citations, designed models, and literary comparisons have distinct evidentiary roles.
