@@ -629,7 +629,7 @@
       "calculation": "Round the statutory 123.27447 grains of standard gold to 123.274 grains. The total weight includes the alloy.",
       "primary_sources": [
         {
-          "href": "https://www.legislation.gov.uk/ukpga/Vict/33-34/10/pdfs/ukpga_18700010_en.pdf#page=5",
+          "href": "https://www.legislation.gov.uk/ukpga/Vict/33-34/10/pdfs/ukpga_18700010_en.pdf#page=6",
           "locator": "Coinage Act 1870, First Schedule, Sovereign row, standard imperial weight in grains and note on the earlier Mint indenture"
         },
         {
@@ -664,7 +664,7 @@
       "calculation": "Multiply the sovereign’s standard weight by its fine-gold fraction of eleven twelfths. The result is about 113.002 grains, or 113 grains rounded to a whole grain.",
       "primary_sources": [
         {
-          "href": "https://www.legislation.gov.uk/ukpga/Vict/33-34/10/pdfs/ukpga_18700010_en.pdf#page=5",
+          "href": "https://www.legislation.gov.uk/ukpga/Vict/33-34/10/pdfs/ukpga_18700010_en.pdf#page=6",
           "locator": "Coinage Act 1870, First Schedule, Sovereign row and Gold standard fineness"
         },
         {
@@ -903,7 +903,7 @@
       "calculation": "The Mint terms give 934 sovereigns and one ten-shilling piece per 20 troy pounds. Dividing £934.50 by 20 gives £46.725, or £46 14s 6d.",
       "primary_sources": [
         {
-          "href": "https://www.legislation.gov.uk/ukpga/Vict/33-34/10/pdfs/ukpga_18700010_en.pdf#page=5",
+          "href": "https://www.legislation.gov.uk/ukpga/Vict/33-34/10/pdfs/ukpga_18700010_en.pdf#page=6",
           "locator": "Coinage Act 1870, First Schedule note, original Mint indenture"
         },
         {
@@ -928,7 +928,7 @@
       "calculation": "Twenty-two parts fine gold and two parts alloy make 22/24 of the gross weight fine gold, which rounds to 91.67%.",
       "primary_sources": [
         {
-          "href": "https://www.legislation.gov.uk/ukpga/Vict/33-34/10/pdfs/ukpga_18700010_en.pdf#page=5",
+          "href": "https://www.legislation.gov.uk/ukpga/Vict/33-34/10/pdfs/ukpga_18700010_en.pdf#page=6",
           "locator": "Coinage Act 1870, First Schedule note, original Mint indenture fineness"
         },
         {
