@@ -2,7 +2,7 @@
 
 ## Illuminated Nonduality and the Cultivation of the Fourfold Vision {#sec-illuminated-nonduality}
 
-In his November 1802 letter to Thomas Butts, Blake places fourfold delight, threefold Beulah, and twofold vision together in the same stanza [@erdman1988complete, p. 722]. The essay uses the tensions of bimetallism to approach the distinctions among **Generation**, **Beulah**, and **Eden** described in [Fourfold Vision](#sec-four-levels-vision). The monetary comparison gives the essay a way to ask what changes when one measure of value gives way to a richer account of human activity.
+In his November 1802 letter to Thomas Butts, Blake places fourfold delight, threefold Beulah, and twofold vision together in the same stanza [@erdman1988complete, p. 722]. The essay uses the tensions of bimetallism to approach the distinctions among **Generation**, **Beulah**, and **Eden** described in [§ Fourfold Vision](#sec-four-levels-vision). The monetary comparison gives the essay a way to ask what changes when one measure of value gives way to a richer account of human activity.
 
 In *Fearful Symmetry*, Northrop Frye relates Blake’s four imaginative levels to the fall and restoration of the human form [@frye1947fearful, ch. 5]. Albion’s restoration lets the essay place individual perception and collective life in the same frame. Here *qualification* names attention to the kinds of work and relations that give an object value alongside its measurable properties.
 
