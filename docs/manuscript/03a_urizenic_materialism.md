@@ -38,7 +38,7 @@ The Bank Restriction began in 1797, when the Bank of England suspended the conve
 
 The Restriction period also supplied material for London folklore. According to the [Bank of England’s museum](https://www.bankofengland.co.uk/museum/whats-on/exhibitions/325-years-exhibition/a-more-inclusive-history), Paul Whitehead, a former Bank clerk, was executed for forgery in 1812. His sister Sarah returned to the Bank over the following years and became known as the “Bank Nun.” The essay juxtaposes this later history with Blake’s account of how systems of authority bear on individual lives.
 
-Ian Baucom examines the *Zong* insurance dispute as part of the history of speculative finance and the Atlantic trade in enslaved people [@baucom2005specters]. The insurance claim made the deaths of enslaved people the subject of a financial valuation. The essay brings this specific case alongside Blake’s image of the trade in human lives under Urizen.
+Ian Baucom examines the *Zong* insurance dispute as part of the history of speculative finance and the Atlantic trade in enslaved people [@baucom2005specters, pp. 10–11, 15–17]. The insurance claim made the deaths of enslaved people the subject of a financial valuation. The essay brings this specific case alongside Blake’s image of the trade in human lives under Urizen.
 
 Alexander Regier uses Babel to examine the fracture of language and community in Wordsworth [@regier2010fragmentation, pp. 30–51]. This essay borrows his concept of fragmentation to think about the separation of financial claims from the work and relationships they represent.
 
