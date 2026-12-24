@@ -36,16 +36,21 @@ MIN_FONT = 16  # Accessibility floor
 
 
 def apply_style(fig: plt.Figure, ax: plt.Axes, dark: bool = True) -> None:
-    """Apply shared figure/axes facecolors (supports dark or light)."""
-    if dark:
-        plt.style.use('dark_background')
-        bg = COLORS['background']
-    else:
-        plt.style.use('default')
-        bg = 'white'
-        
+    """Apply shared figure/axes facecolors (supports dark or light).
+
+    Styling is applied to the figure and axes directly so rendering never
+    mutates the process-global ``matplotlib.rcParams``.
+    """
+    bg = COLORS['background'] if dark else 'white'
+    text_color = 'white' if dark else 'black'
+
     fig.set_facecolor(bg)
     ax.set_facecolor(bg)
+    ax.tick_params(colors=text_color)
+    for label in (ax.xaxis.label, ax.yaxis.label):
+        label.set_color(text_color)
+    for spine in ax.spines.values():
+        spine.set_color(text_color)
 
 
 def style_axes_spines(ax: plt.Axes, show_top_right: bool = False, dark: bool = True) -> None:
@@ -71,16 +76,9 @@ def default_legend(ax: plt.Axes, dark: bool = True, **kwargs: Any) -> Any:
 
 
 def setup_figure(figsize=(12, 8), title=None, dark=True):
-    """Create a figure with consistent Blakean styling."""
-    if dark:
-        plt.style.use('dark_background')
-        bg = COLORS['background']
-    else:
-        plt.style.use('default')
-        bg = 'white'
+    """Create a figure with consistent Blakean styling (no global style mutation)."""
     fig, ax = plt.subplots(figsize=figsize, constrained_layout=True)
-    fig.set_facecolor(bg)
-    ax.set_facecolor(bg)
+    apply_style(fig, ax, dark=dark)
     if title:
         color = 'white' if dark else 'black'
         ax.set_title(

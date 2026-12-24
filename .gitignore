@@ -1,0 +1,16 @@
+# Ephemeral generated outputs (see AGENTS.md: output/ is ephemeral)
+output/
+
+# Python bytecode and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local virtual environments
+.venv/
+
+# OS metadata
+.DS_Store

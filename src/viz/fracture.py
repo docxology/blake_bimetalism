@@ -8,7 +8,7 @@ Annotated with the Velde stability bound M−c < R < M+c, the 1797 and 1816
 fracture boundaries, and interpretive quadrant labels.
 """
 import matplotlib.pyplot as plt
-from .core import COLORS, MIN_FONT, apply_style, np, save_and_close
+from .core import COLORS, MIN_FONT, apply_style, default_legend, np, save_and_close
 from pathlib import Path
 
 
@@ -35,6 +35,8 @@ def render_topological_fracture(output_path: Path, dark: bool = False) -> None:
                          cmap='magma', density=1.6)
 
     cbar = fig.colorbar(strm.lines, ax=ax, fraction=0.042, pad=0.04)
+    cbar.ax.set_facecolor(COLORS['background'] if dark else 'white')
+    cbar.outline.set_edgecolor(COLORS['text_light'] if dark else 'black')
     cbar.set_label('Arbitrage Escape Velocity (normalised)',
                    rotation=270, labelpad=22,
                    fontsize=MIN_FONT, fontweight='bold', color='white' if dark else 'black')
@@ -90,10 +92,7 @@ def render_topological_fracture(output_path: Path, dark: bool = False) -> None:
                    labelsize=MIN_FONT, colors=COLORS['text_light'] if dark else 'black')
     ax.grid(color=COLORS['grid'] if dark else '#e2e8f0', linestyle='--', linewidth=0.5, alpha=0.45)
 
-    ax.legend(loc='lower right', fontsize=MIN_FONT,
-              facecolor=COLORS['background_light'],
-              edgecolor=COLORS['border'], labelcolor=COLORS['text_light'] if dark else 'black',
-              framealpha=0.92)
+    default_legend(ax, dark=dark, loc='lower right', fontsize=MIN_FONT)
 
     # Source footnote
     ax.text(0.01, 0.02,

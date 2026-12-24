@@ -50,7 +50,6 @@ def render_gsr_contemporary(output_path: Path, dark: bool = False) -> None:
 
     # ── Top panel: GSR ────────────────────────────────────────────────────────
     apply_style(fig, ax, dark=dark)
-    ax.set_facecolor(COLORS['background'])
 
     # Fiat expansion shading
     ax.axvspan(2020.0, 2021.0, alpha=0.14, color=COLORS['orc_fire'], zorder=0,
@@ -121,7 +120,7 @@ def render_gsr_contemporary(output_path: Path, dark: bool = False) -> None:
     default_legend(ax, dark=dark, loc='upper left')
 
     # ── Bottom panel: Fed balance sheet ──────────────────────────────────────
-    ax2.set_facecolor(COLORS['background'])
+    apply_style(fig, ax2, dark=dark)
     ax2.fill_between(fed_years[:-1], fed_bs[:-1], color=COLORS['orc_fire'], alpha=0.25)
     ax2.plot(fed_years[:-1], fed_bs[:-1], color=COLORS['orc_fire'], linewidth=3,
              marker='D', markersize=6, label='Embedded annual approximations ($T)')
@@ -135,9 +134,9 @@ def render_gsr_contemporary(output_path: Path, dark: bool = False) -> None:
     ax2.set_xlim(2009.5, 2026.6)
     ax2.set_ylim(0, 11)
     ax2.grid(True, color=COLORS['grid'] if dark else '#e2e8f0', linestyle=':', alpha=0.5)
-    style_axes_spines(ax2)
+    style_axes_spines(ax2, dark=dark)
     ax2.tick_params(colors=COLORS['text_light'] if dark else 'black', labelsize=MIN_FONT)
-    default_legend(ax2, loc='upper left')
+    default_legend(ax2, dark=dark, loc='upper left')
 
     # Evidence scope
     ax2.text(0.01, 0.04,

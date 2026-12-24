@@ -1,5 +1,5 @@
 """
-Dual-Axis Prophetic / Financial Timeline (1710–1900).
+Dual-Axis Prophetic / Financial Timeline (1710–2026).
 
 Renders the chronological co-emergence of British/American monetary fractures
 and Blake's prophetic output on a single horizontal axis, with era-band shading
@@ -10,12 +10,12 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from pathlib import Path
 
-from .core import COLORS, MIN_FONT, apply_style, save_and_close
+from .core import COLORS, MIN_FONT, apply_style, default_legend, save_and_close
 
 
 def render_timeline(output_path: Path, dark: bool = False) -> None:
     """Renders a dual-axis chronology: British/American financial collapse vs.
-    Blake's prophetic ascent (1710–1900)."""
+    Blake's prophetic ascent (1710–2026)."""
 
     financial_years  = [1717, 1792, 1797, 1816, 1821, 1844, 1873, 1896, 2026]
     financial_labels = [
@@ -51,7 +51,7 @@ def render_timeline(output_path: Path, dark: bool = False) -> None:
     apply_style(fig, ax, dark=dark)
 
     ax.set_title(
-        "Dual-Axis Chronology: Financial Collapse and Prophetic Ascent (1710–1900)",
+        "Dual-Axis Chronology: Financial Collapse and Prophetic Ascent (1710–2026)",
         fontsize=26, fontweight='bold', fontfamily='serif', pad=32, color='white' if dark else 'black',
     )
 
@@ -68,7 +68,7 @@ def render_timeline(output_path: Path, dark: bool = False) -> None:
             ha='center', fontsize=MIN_FONT - 1, color=COLORS['eden'], fontstyle='italic')
 
     # ── Section labels ────────────────────────────────────────────────────────
-    bg = COLORS['background']
+    bg = COLORS['background'] if dark else COLORS['box_fill_light']
     ax.text(1712, 2.2, 'FINANCIAL EVENTS', fontsize=MIN_FONT, fontweight='bold',
             color=COLORS['urizenic_blue'], fontstyle='italic', va='center', ha='left',
             bbox=dict(facecolor=bg, edgecolor=COLORS['urizenic_blue'],
@@ -116,7 +116,8 @@ def render_timeline(output_path: Path, dark: bool = False) -> None:
     for tick in range(1720, 2031, 40):
         ax.plot([tick, tick], [-0.06, 0.06], color='#aaaaaa', linewidth=2)
         ax.text(tick, -0.18, str(tick), ha='center', va='top',
-                fontsize=MIN_FONT, fontweight='bold', color='#cccccc', alpha=0.9)
+                fontsize=MIN_FONT, fontweight='bold',
+                color='#cccccc' if dark else '#4a5568', alpha=0.9)
 
     # ── Legend patches ────────────────────────────────────────────────────────
     legend_items = [
@@ -125,9 +126,7 @@ def render_timeline(output_path: Path, dark: bool = False) -> None:
         mpatches.Patch(facecolor=COLORS['orc_fire'],      alpha=0.5, label='Bank Restriction (1797–1821)'),
         mpatches.Patch(facecolor=COLORS['eden'],          alpha=0.5, label='US Greenback Suspension (1862–1879)'),
     ]
-    ax.legend(handles=legend_items, loc='upper right', fontsize=MIN_FONT,
-              facecolor=COLORS['background_light'], edgecolor=COLORS['border'],
-              labelcolor=COLORS['text_light'] if dark else 'black', framealpha=0.92)
+    default_legend(ax, dark=dark, handles=legend_items, loc='upper right', fontsize=MIN_FONT)
 
     ax.set_xlim(1708, 2035)
     ax.set_ylim(-3.75, 3.0)
