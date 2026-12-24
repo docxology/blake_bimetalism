@@ -10,7 +10,15 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pathlib import Path
 
-from .core import COLORS, MIN_FONT, apply_style, default_legend, save_and_close, style_axes_spines
+from .core import (
+    COLORS,
+    MIN_FONT,
+    apply_style,
+    default_legend,
+    ink,
+    save_and_close,
+    style_axes_spines,
+)
 
 
 def render_historic_ratio(output_path: Path, dark: bool = False) -> None:
@@ -86,24 +94,25 @@ def render_historic_ratio(output_path: Path, dark: bool = False) -> None:
     # ── Shaded Bank Restriction ───────────────────────────────────────────────
     ax.axvspan(1797, 1821, alpha=0.10, color=COLORS['orc_fire'], zorder=0)
     ax.text(1809, 13.92, 'Bank Restriction Period\n(1797–1821)',
-            ha='center', fontsize=MIN_FONT - 1, color=COLORS['orc_fire'],
+            ha='center', fontsize=MIN_FONT - 1, color=ink('orc_fire', dark),
             fontstyle='italic', va='top')
 
     # ── Key event vlines (per-event y-offsets reduce rotated-label overlap) ───
     events = [
-        (1717, COLORS['silver_light'],     "Newton fixes\nGold Ratio", 15.35),
-        (1792, COLORS['eden'],             'US Coinage Act\nHamilton 15:1', 14.10),
-        (1797, COLORS['orc_fire'],         'Bank Restriction\n27 Feb 1797', 15.55),
-        (1816, COLORS['urizenic_blue'],    'British Coinage Act\n(Gold Standard)', 14.10),
-        (1821, COLORS['beulah'],           "Bank resumes\nCash payments", 15.35),
-        (1834, COLORS['accent_violet'],    'US ratio revised\n16:1', 13.98),
-        (1844, COLORS['accent_magenta'],   'Bank Charter Act\n(Peel 1844)', 14.28),
-        (1873, COLORS['orc_fire'],         '"Crime of 1873"\nStandard silver dollar omitted', 14.10),
+        (1717, 'silver_light',     "Newton fixes\nGold Ratio", 15.35),
+        (1792, 'eden',             'US Coinage Act\nHamilton 15:1', 14.10),
+        (1797, 'orc_fire',         'Bank Restriction\n27 Feb 1797', 15.55),
+        (1816, 'urizenic_blue',    'British Coinage Act\n(Gold Standard)', 14.10),
+        (1821, 'beulah',           "Bank resumes\nCash payments", 15.35),
+        (1834, 'accent_violet',    'US ratio revised\n16:1', 13.98),
+        (1844, 'accent_magenta',   'Bank Charter Act\n(Peel 1844)', 14.28),
+        (1873, 'orc_fire',         '"Crime of 1873"\nStandard silver dollar omitted', 14.10),
     ]
-    for yr, col, lbl, ty in events:
+    for yr, token, lbl, ty in events:
+        col = COLORS[token]
         ax.axvline(x=yr, color=col, linestyle=':', alpha=0.75, linewidth=1.8)
         x_text = yr + 0.4 + (0.25 if yr in (1834, 1844) else 0.0)
-        ax.text(x_text, ty, lbl, color=col, rotation=90,
+        ax.text(x_text, ty, lbl, color=ink(token, dark), rotation=90,
                 va='bottom', ha='center', fontsize=MIN_FONT - 2, fontweight='bold')
 
     # ── Axes decoration ───────────────────────────────────────────────────────
@@ -123,7 +132,7 @@ def render_historic_ratio(output_path: Path, dark: bool = False) -> None:
     # Source footnote
     ax.text(0.01, 0.02,
             "Market points: embedded approximations. Lines interpolate; mint ratios are references.",
-            transform=ax.transAxes, fontsize=MIN_FONT - 1, color=COLORS['text_muted'],
+            transform=ax.transAxes, fontsize=MIN_FONT - 1, color=ink('text_muted', dark),
             va='bottom', ha='left', fontstyle='italic')
 
     default_legend(ax, dark=dark, loc='upper left')

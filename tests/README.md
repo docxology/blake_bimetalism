@@ -4,10 +4,14 @@
 |--- |--- |
 | `test_analysis.py` | Absolute ratio gaps, weight bounds, and the designed damping function |
 | `test_analyze_script.py` | Fixed example values, scope label, and repeatable JSON in temporary directories |
+| `test_generate_figures_script.py` | End-to-end export matrix (seven renderers × two themes × PNG/PDF) in a temporary directory |
 | `test_manuscript.py` | Numeric token formatting and the manuscript builder's designed inputs |
 | `test_historical_claim_ledger.py` | Every registered value appears only on reviewed manuscript lines |
 | `test_viz_figures.py` | Real PNG generation for the seven plotters |
-| `test_viz_theming.py` | Light/dark theme colors, rcParams isolation, and timeline span |
+| `test_viz_theming.py` | Light/dark theme colors, light-mode text contrast, rcParams isolation, annotation layout, and timeline span |
+
+CI runs the suite on Python 3.11 (the `requires-python` floor) and 3.15 (the
+`.python-version` toolchain pin).
 
 From the project root, prepare the [pinned Template and project environments](../docs/README.md#prepare-test-and-preview).
 The ordinary suite is a local check.

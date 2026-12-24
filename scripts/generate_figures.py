@@ -19,16 +19,17 @@ from src.figures import (
 logger = get_logger("blake_bimetalism.figures")
 
 
-def main():
+def main(output_dir: Path | None = None) -> None:
     """
     Main orchestration step. Calculates timelines and theoretical mappings.
     Generates both 'dark' and 'light' (print-ready) variants, in PNG and PDF formats.
+    ``output_dir`` overrides the default ``output/figures`` directory.
     """
     logger.info("Starting Blake Bimetallism figure generation pipeline...")
 
-    script_dir = Path(__file__).parent.resolve()
-    project_dir = script_dir.parent
-    figures_dir = project_dir / "output" / "figures"
+    if output_dir is None:
+        output_dir = Path(__file__).resolve().parents[1] / "output" / "figures"
+    figures_dir = Path(output_dir)
     figures_dir.mkdir(parents=True, exist_ok=True)
 
     # Dictionary of all generating algorithms
