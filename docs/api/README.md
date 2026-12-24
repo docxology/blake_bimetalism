@@ -13,7 +13,7 @@ Template supplies the logging infrastructure on `PYTHONPATH`.
 | Command | Inputs and outputs |
 | --- | --- |
 | [`python -m scripts.analyze`](../../scripts/analyze.py) | Uses fixed illustrative inputs and writes `output/data/metastability_results.json`. The Python entry point `main(output_dir=None)` accepts an alternate directory and creates it if needed. The module exposes no CLI options. |
-| [`python -m scripts.generate_figures`](../../scripts/generate_figures.py) | Calls each of the seven plotters for both themes in PNG and PDF, writing `output/figures/<renderer-name>_<theme>.<extension>`. The filename stems come from the module's renderer map. The module exposes no CLI options. |
+| [`python -m scripts.generate_figures`](../../scripts/generate_figures.py) | Calls each of the seven plotters for both themes in PNG and PDF, writing `output/figures/<renderer-name>_<theme>.<extension>`. The Python entry point `main(output_dir=None)` accepts an alternate directory and creates it if needed. The filename stems come from the module's renderer map. The module exposes no CLI options. |
 
 The analysis JSON includes the assumed market and mint ratios under the
 legacy `historical_market_ratio` and `historical_mint_ratio` keys, the
@@ -50,6 +50,8 @@ and closes the figure.
 | `render_historic_reserves` | [Approximate notes and reserves series](../../src/viz/historic_reserves.py) |
 | `render_gsr_contemporary` | [Approximate contemporary ratios and scenarios](../../src/viz/gsr_contemporary.py) |
 
-The [dated review notes](../TODO.md) record known limitations in theme
-handling. Shared plotting helpers, including their Matplotlib style changes,
-are internal to `src/viz/`.
+The shared [plotting helpers](../../src/viz/core.py) apply figure and axes
+properties directly for the selected theme; they do not change process-global
+Matplotlib style or `rcParams`. Each theme therefore renders in isolation, and
+the dark and light palettes are selected per figure via the `dark` argument.
+The [dated review notes](../TODO.md) retain the history of the theme fixes.

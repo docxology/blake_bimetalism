@@ -8,7 +8,7 @@ Annotated with the Velde stability bound M−c < R < M+c, the 1797 and 1816
 fracture boundaries, and interpretive quadrant labels.
 """
 import matplotlib.pyplot as plt
-from .core import COLORS, MIN_FONT, apply_style, default_legend, np, save_and_close
+from .core import COLORS, MIN_FONT, apply_style, default_legend, ink, np, save_and_close
 from pathlib import Path
 
 
@@ -74,14 +74,15 @@ def render_topological_fracture(output_path: Path, dark: bool = False) -> None:
                       edgecolor=COLORS['silver_light'], boxstyle='round,pad=0.5', lw=2))
 
     # ── Quadrant interpretive labels ──────────────────────────────────────────
-    for (tx, ty, lbl, col) in [
-        (-2.7,  2.7, "Silver Lunar\nDominance", COLORS['silver_light']),
-        ( 2.7,  2.7, "Bimetallic\nEquilibrium", COLORS['generation']),
-        (-2.7, -2.7, "Gresham\nRupture Zone", COLORS['orc_fire']),
-        ( 2.7, -2.7, "Gold Solar\nConcentration", COLORS['gold']),
+    for (tx, ty, lbl, token) in [
+        (-2.7,  2.7, "Silver Lunar\nDominance", "silver_light"),
+        ( 2.7,  2.7, "Bimetallic\nEquilibrium", "generation"),
+        (-2.7, -2.7, "Gresham\nRupture Zone", "orc_fire"),
+        ( 2.7, -2.7, "Gold Solar\nConcentration", "gold"),
     ]:
         ax.text(tx, ty, lbl, ha='center', va='center',
-                fontsize=MIN_FONT - 1, color=col, fontstyle='italic', alpha=0.65)
+                fontsize=MIN_FONT - 1, color=ink(token, dark), fontstyle='italic',
+                alpha=0.65 if dark else 1.0)
 
     # ── Axes ──────────────────────────────────────────────────────────────────
     ax.set_xlabel("Gold Intensity Matrix (Static Attractor Axis)",
@@ -97,7 +98,7 @@ def render_topological_fracture(output_path: Path, dark: bool = False) -> None:
     # Source footnote
     ax.text(0.01, 0.02,
             "Phase-space after Velde 2005 (WP-05-18); Flandreau 2004; Del Mar 1895",
-            transform=ax.transAxes, fontsize=MIN_FONT - 1, color=COLORS['text_muted'],
+            transform=ax.transAxes, fontsize=MIN_FONT - 1, color=ink('text_muted', dark),
             va='bottom', fontstyle='italic')
 
     save_and_close(output_path, dark=dark, fig=fig)

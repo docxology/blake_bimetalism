@@ -1,9 +1,10 @@
 # Ephemeral generated outputs (see AGENTS.md: output/ is ephemeral)
 output/
 
-# Python bytecode and test artifacts
+# Python bytecode, packaging and test artifacts
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
 .coverage
 .coverage.*

@@ -10,7 +10,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pathlib import Path
 
-from .core import COLORS, MIN_FONT, apply_style, default_legend, save_and_close, style_axes_spines
+from .core import (
+    COLORS,
+    MIN_FONT,
+    apply_style,
+    default_legend,
+    ink,
+    layout_annotations,
+    save_and_close,
+    style_axes_spines,
+)
 
 
 def render_historic_reserves(output_path: Path, dark: bool = False) -> None:
@@ -48,18 +57,28 @@ def render_historic_reserves(output_path: Path, dark: bool = False) -> None:
     ax.plot(years, notes,    color=COLORS['orc_fire'],    linewidth=3, marker='o', markersize=8, zorder=5)
     ax.plot(years, reserves, color=COLORS['gold_light'],  linewidth=3, marker='o', markersize=8, zorder=5)
 
-    # Key event vlines
+    # Key event vlines and mode-aware callouts
     events_top = [
-        (1797, COLORS['orc_fire'],       '1797: Suspension\nof Specie', 'right'),
-        (1816, COLORS['urizenic_blue'],  '1816: Coinage Act\n(Gold Std)', 'left'),
-        (1821, COLORS['eden'],           "1821: Bank resumes\nCash Payments", 'right'),
+        (1797, 'orc_fire', '1797: Suspension\nof Specie'),
+        (1816, 'urizenic_blue', '1816: Coinage Act\n(Gold Std)'),
+        (1821, 'eden', '1821: Bank resumes\nCash Payments'),
     ]
-    for xv, col, lbl, side in events_top:
+    event_annotations = []
+    for xv, token, lbl in events_top:
+        col = COLORS[token]
         ax.axvline(x=xv, color=col, linestyle=':', alpha=0.90, linewidth=2)
-        xtext = xv + 0.4 if side == 'left' else xv - 0.4
-        ha    = 'left' if side == 'left' else 'right'
-        ax.text(xtext, 24.5, lbl, color=col, rotation=90, va='center',
-                ha=ha, fontsize=MIN_FONT, fontweight='bold')
+        event_annotations.append(ax.annotate(
+            lbl,
+            xy=(xv, 23.5),
+            xytext=(xv, 26.5),
+            ha='center', va='bottom', fontsize=MIN_FONT - 1, fontweight='bold',
+            color=ink(token, dark),
+            bbox=dict(
+                facecolor=COLORS['background'] if dark else 'white',
+                edgecolor=col, boxstyle='round,pad=0.35', alpha=0.9,
+            ),
+            arrowprops=dict(arrowstyle='->', color=col, lw=1.5),
+        ))
 
     # Blakean annotation
     ax.text(1808, 16.8, "Bank Restriction:\nNotes displace coin",
@@ -74,11 +93,12 @@ def render_historic_reserves(output_path: Path, dark: bool = False) -> None:
     )
     ax.set_ylabel('Millions (£ Sterling)', color=COLORS['text_light'] if dark else 'black',
                   fontsize=18, labelpad=10)
-    ax.set_ylim(0, 32)
+    ax.set_ylim(0, 40)
     ax.grid(True, color=COLORS['grid'] if dark else '#e2e8f0', linestyle=':')
     style_axes_spines(ax, dark=dark)
     ax.tick_params(colors=COLORS['text_light'] if dark else 'black', labelsize=MIN_FONT)
     default_legend(ax, dark=dark, loc='upper left')
+    layout_annotations(fig, ax, event_annotations, direction=1, gap_px=6)
 
     # ── Bottom panel: reserve coverage ratio ──────────────────────────────────
     apply_style(fig, ax2, dark=dark)
@@ -99,13 +119,13 @@ def render_historic_reserves(output_path: Path, dark: bool = False) -> None:
     style_axes_spines(ax2, dark=dark)
     ax2.tick_params(colors=COLORS['text_light'] if dark else 'black', labelsize=MIN_FONT)
     default_legend(ax2, dark=dark, loc='upper right')
-    ax2.text(1806, 8, '1797 scenario point: ~6.7 %',
-             color=COLORS['orc_fire'], fontsize=MIN_FONT - 1, fontstyle='italic')
+    ax2.text(1801, 48, '1797 scenario point: ~6.7 %',
+             color=ink('orc_fire', dark), fontsize=MIN_FONT - 1, fontstyle='italic')
 
     # Source footnote
     ax2.text(0.01, 0.04,
              "Notes and reserves: embedded approximate points. Coverage is reserves divided by notes.",
-             transform=ax2.transAxes, fontsize=MIN_FONT - 1, color=COLORS['text_muted'],
+             transform=ax2.transAxes, fontsize=MIN_FONT - 1, color=ink('text_muted', dark),
              va='bottom', ha='left', fontstyle='italic')
 
     save_and_close(output_path, dark=dark, fig=fig)

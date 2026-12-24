@@ -11,6 +11,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pytest
 from matplotlib.colors import to_rgba
+from matplotlib.text import Annotation, Text
 
 from src.viz import (
     render_alchemical_bimetallism,
@@ -78,6 +79,67 @@ def _legend_frames(fig):
 
 def _rc_snapshot() -> dict[str, object]:
     return {key: plt.rcParams[key] for key in _RC_KEYS}
+
+
+def _relative_luminance(color) -> float:
+    rgba = to_rgba(color)
+
+    def channel(value: float) -> float:
+        return value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4
+
+    return (
+        0.2126 * channel(rgba[0])
+        + 0.7152 * channel(rgba[1])
+        + 0.0722 * channel(rgba[2])
+    )
+
+
+def _contrast_ratio(first, second) -> float:
+    high = max(_relative_luminance(first), _relative_luminance(second))
+    low = min(_relative_luminance(first), _relative_luminance(second))
+    return (high + 0.05) / (low + 0.05)
+
+
+def _composite(foreground, background):
+    rgba = to_rgba(foreground)
+    under = to_rgba(background)
+    alpha = rgba[3]
+    return tuple(
+        rgba[index] * alpha + under[index] * (1 - alpha) for index in range(3)
+    ) + (1.0,)
+
+
+def _text_extent(artist, renderer):
+    return Text.get_window_extent(artist, renderer)
+
+
+def _overlaps(first, second, gap: float = 2.0) -> bool:
+    return not (
+        first.x1 + gap <= second.x0
+        or second.x1 + gap <= first.x0
+        or first.y1 + gap <= second.y0
+        or second.y1 + gap <= first.y0
+    )
+
+
+def _assert_clean_text_group(fig, ax, texts) -> None:
+    fig.canvas.draw()
+    renderer = fig.canvas.get_renderer()
+    axes_bbox = ax.get_window_extent(renderer)
+    extents = {}
+    for text in texts:
+        bbox = _text_extent(text, renderer)
+        extents[text] = bbox
+        assert bbox.x0 >= axes_bbox.x0 - 1, f"clipped left: {text.get_text()!r}"
+        assert bbox.x1 <= axes_bbox.x1 + 1, f"clipped right: {text.get_text()!r}"
+        assert bbox.y0 >= axes_bbox.y0 - 1, f"clipped bottom: {text.get_text()!r}"
+        assert bbox.y1 <= axes_bbox.y1 + 1, f"clipped top: {text.get_text()!r}"
+    items = list(extents.items())
+    for index, (first, first_bbox) in enumerate(items):
+        for second, second_bbox in items[index + 1:]:
+            assert not _overlaps(first_bbox, second_bbox), (
+                f"{first.get_text()!r} overlaps {second.get_text()!r}"
+            )
 
 
 @pytest.mark.parametrize("name,render_fn,module", _RENDERERS)
@@ -152,3 +214,125 @@ def test_timeline_title_reports_plotted_span(tmp_path: Path) -> None:
         plt.close(fig)
     assert "1710–2026" in title
     assert "1900" not in title
+
+
+def test_light_text_palette_meets_contrast_on_light_backgrounds() -> None:
+    for token, color in core.LIGHT_TEXT_COLORS.items():
+        for background in ("#ffffff", core.COLORS["box_fill_light"]):
+            ratio = _contrast_ratio(color, background)
+            assert ratio >= 4.5, f"{token} {color} on {background} is {ratio:.2f}:1"
+
+
+@pytest.mark.parametrize("name,render_fn,module", _RENDERERS)
+def test_light_mode_text_artists_meet_contrast(
+    tmp_path: Path, name: str, render_fn, module
+) -> None:
+    fig = _capture(module, render_fn, tmp_path, dark=False)
+    try:
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+        for ax in fig.axes:
+            axes_background = to_rgba(ax.get_facecolor())
+            artists = [*ax.texts, ax.title, ax.xaxis.label, ax.yaxis.label]
+            for artist in artists:
+                content = artist.get_text()
+                if not content.strip():
+                    continue
+                foreground = to_rgba(artist.get_color())
+                alpha = artist.get_alpha()
+                if alpha is not None:
+                    foreground = (
+                        foreground[0],
+                        foreground[1],
+                        foreground[2],
+                        foreground[3] * alpha,
+                    )
+                bbox_patch = artist.get_bbox_patch()
+                if bbox_patch is not None:
+                    patch_color = to_rgba(bbox_patch.get_facecolor())
+                    patch_alpha = bbox_patch.get_alpha()
+                    if patch_alpha is not None:
+                        patch_color = (
+                            patch_color[0],
+                            patch_color[1],
+                            patch_color[2],
+                            patch_color[3] * patch_alpha,
+                        )
+                    background = _composite(patch_color, axes_background)
+                else:
+                    background = axes_background
+                ratio = _contrast_ratio(
+                    _composite(foreground, background), background
+                )
+                weight = artist.get_fontweight()
+                large = artist.get_fontsize() >= 18 or (
+                    artist.get_fontsize() >= 14
+                    and weight in ("bold", "semibold", 600, 700, 800, 900)
+                )
+                threshold = 3.0 if large else 4.5
+                assert ratio >= threshold, (
+                    f"{name}: {content[:40]!r} has {ratio:.2f}:1 contrast"
+                )
+    finally:
+        plt.close(fig)
+
+
+@pytest.mark.parametrize("dark", [False, True])
+def test_timeline_annotations_do_not_overlap_or_clip(
+    tmp_path: Path, dark: bool
+) -> None:
+    fig = _capture(timeline_module, render_timeline, tmp_path, dark=dark)
+    try:
+        ax = fig.axes[0]
+        annotations = [text for text in ax.texts if isinstance(text, Annotation)]
+        assert len(annotations) >= 16
+        texts = [text for text in ax.texts if text.get_text().strip()]
+        _assert_clean_text_group(fig, ax, texts)
+    finally:
+        plt.close(fig)
+
+
+@pytest.mark.parametrize("dark", [False, True])
+def test_fourfold_text_does_not_overlap_or_clip(tmp_path: Path, dark: bool) -> None:
+    fig = _capture(fourfold_module, render_fourfold_mapping, tmp_path, dark=dark)
+    try:
+        ax = fig.axes[0]
+        texts = [text for text in ax.texts if text.get_text().strip()]
+        assert len(texts) >= 16
+        _assert_clean_text_group(fig, ax, texts)
+    finally:
+        plt.close(fig)
+
+
+@pytest.mark.parametrize("dark", [False, True])
+def test_gsr_annotations_stay_below_title_and_separate(
+    tmp_path: Path, dark: bool
+) -> None:
+    fig = _capture(gsr_module, render_gsr_contemporary, tmp_path, dark=dark)
+    try:
+        ax = fig.axes[0]
+        annotations = [text for text in ax.texts if isinstance(text, Annotation)]
+        assert len(annotations) == 5
+        _assert_clean_text_group(fig, ax, annotations)
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+        title_bbox = ax.title.get_window_extent(renderer)
+        covid = next(
+            text for text in annotations if "COVID-era" in text.get_text()
+        )
+        assert _text_extent(covid, renderer).y1 <= title_bbox.y0
+    finally:
+        plt.close(fig)
+
+
+@pytest.mark.parametrize("dark", [False, True])
+def test_reserves_annotations_and_footnote_do_not_overlap(
+    tmp_path: Path, dark: bool
+) -> None:
+    fig = _capture(historic_reserves_module, render_historic_reserves, tmp_path, dark=dark)
+    try:
+        for ax in fig.axes:
+            texts = [text for text in ax.texts if text.get_text().strip()]
+            _assert_clean_text_group(fig, ax, texts)
+    finally:
+        plt.close(fig)

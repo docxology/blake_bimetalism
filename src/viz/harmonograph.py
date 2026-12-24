@@ -7,7 +7,7 @@ Twofold Generation until Velde's stability bound is breached (R > M + c) at the
 Adds an inset phase portrait and stability-zone annotation ring.
 """
 import matplotlib.pyplot as plt
-from .core import COLORS, MIN_FONT, apply_style, default_legend, np, save_and_close
+from .core import COLORS, MIN_FONT, apply_style, default_legend, ink, np, save_and_close
 from pathlib import Path
 
 
@@ -92,7 +92,7 @@ def render_alchemical_bimetallism(output_path: Path, dark: bool = False) -> None
 
     ax.text(boundary_x + 0.5, 0,
             "1816\nSingular\nBoundary",
-            ha='left', va='center', fontsize=MIN_FONT - 1, color=COLORS['orc_fire'],
+            ha='left', va='center', fontsize=MIN_FONT - 1, color=ink('orc_fire', dark),
             fontweight='bold',
             bbox=dict(facecolor=COLORS['background'] if dark else COLORS['box_fill_light'],
                       edgecolor=COLORS['orc_fire'],
@@ -100,15 +100,15 @@ def render_alchemical_bimetallism(output_path: Path, dark: bool = False) -> None
 
     # Los / Urizen pole labels
     ax.text(-0.1, 0, "LOS\n(Forge)", ha='center', va='center',
-            fontsize=MIN_FONT - 1, color=COLORS['gold_light'],
-            fontstyle='italic', alpha=0.85)
+            fontsize=MIN_FONT - 1, color=ink('gold_light', dark),
+            fontstyle='italic', alpha=0.85 if dark else 1.0)
 
     # Equation footnote
     ax.text(0.5, 0.01,
             "M − c < R < M + c (Velde 2005)  ·  "
             "xg = sin(1.1t)·e^{0.018t}, xs = sin(1.5t+π/4)·e^{0.025t}·1.5",
             transform=ax.transAxes, fontsize=MIN_FONT - 2,
-            color=COLORS['text_muted'], fontstyle='italic', va='bottom', ha='center')
+            color=ink('text_muted', dark), fontstyle='italic', va='bottom', ha='center')
 
     default_legend(ax, dark=dark, loc='upper right', fontsize=MIN_FONT - 1, shadow=True)
 

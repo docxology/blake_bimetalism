@@ -5,11 +5,13 @@ Maps the four levels of Blakean vision (Ulro → Generation → Beulah → Eden)
 onto historical monetary architectures, with direct quotes, dual annotation
 columns, and a gradient ascent arc.
 """
+import textwrap
+
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
 from pathlib import Path
 
-from .core import COLORS, MIN_FONT, apply_style, save_and_close
+from .core import COLORS, MIN_FONT, apply_style, ink, save_and_close
 
 
 def render_fourfold_mapping(output_path: Path, dark: bool = False) -> None:
@@ -32,7 +34,7 @@ def render_fourfold_mapping(output_path: Path, dark: bool = False) -> None:
             "monetary": "Monometallism — The Gold Standard",
             "desc": "1816 Coinage Act · 1971 Nixon Shock · CBDC Digital Enclosure",
             "quote": '"May God us keep / From Single vision & Newton\'s sleep"',
-            "color": COLORS['ulro'],
+            "color": "ulro",
             "icon": "▼",
         },
         {
@@ -41,7 +43,7 @@ def render_fourfold_mapping(output_path: Path, dark: bool = False) -> None:
             "monetary": "Bimetallism — Solar / Lunar Tension",
             "desc": "Meta-stable Arbitrage: Newton 15.21:1 · Hamilton 15:1 · Gresham Dynamics",
             "quote": '"Can Wisdom be put in a silver rod?\nOr Love in a golden bowl?"',
-            "color": COLORS['generation'],
+            "color": "generation",
             "icon": "◆",
         },
         {
@@ -50,7 +52,7 @@ def render_fourfold_mapping(output_path: Path, dark: bool = False) -> None:
             "monetary": "Social Credit & Affective Value",
             "desc": "Transition: Relational trust displaces bullion metrics",
             "quote": '"In Beulah the Feminine Emanations / Create Space."',
-            "color": COLORS['beulah'],
+            "color": "beulah",
             "icon": "●",
         },
         {
@@ -59,86 +61,87 @@ def render_fourfold_mapping(output_path: Path, dark: bool = False) -> None:
             "monetary": "Regenerate Human Integration (Albion Redeemed)",
             "desc": "Los's Forge · 'Human Form Divine' · Qualitative Synthesis",
             "quote": '"I will not cease from Mental Fight, / Nor shall my Sword\nsleep in my hand, / Till we have built Jerusalem."',
-            "color": COLORS['eden'],
+            "color": "eden",
             "icon": "★",
         },
     ]
 
     for lvl in levels:
+        edge_color = COLORS[lvl["color"]]
         # Outer glow rectangle
         rect = patches.FancyBboxPatch(
-            (0.06, lvl["y"] - 0.65), 0.88, 1.35,
-            boxstyle="round,pad=0.14",
-            linewidth=2.8, edgecolor=lvl["color"],
+            (0.06, lvl["y"] - 0.80), 0.88, 1.72,
+            boxstyle="round,pad=0.08",
+            linewidth=2.8, edgecolor=edge_color,
             facecolor=COLORS['box_fill_dark'] if dark else COLORS['box_fill_light'], alpha=0.15,
         )
         ax.add_patch(rect)
 
         inner = patches.FancyBboxPatch(
-            (0.08, lvl["y"] - 0.60), 0.84, 1.25,
-            boxstyle="round,pad=0.08",
-            linewidth=1.2, edgecolor=lvl["color"],
+            (0.08, lvl["y"] - 0.74), 0.84, 1.62,
+            boxstyle="round,pad=0.05",
+            linewidth=1.2, edgecolor=edge_color,
             facecolor='none', alpha=0.35, linestyle='--',
         )
         ax.add_patch(inner)
 
         # Title row
-        ax.text(0.50, lvl["y"] + 0.48,
+        ax.text(0.50, lvl["y"] + 0.62,
                 f'{lvl["icon"]}  {lvl["title"]}',
-                ha='center', va='center', fontsize=23, fontweight='bold',
-                color=lvl["color"])
+                ha='center', va='center', fontsize=21, fontweight='bold',
+                color=ink(lvl["color"], dark))
 
-        # Monetary regime
-        ax.text(0.50, lvl["y"] + 0.16,
-                lvl["monetary"],
-                ha='center', va='center', fontsize=MIN_FONT + 1, fontweight='bold',
-                color=COLORS['text_light'] if dark else 'black')
+        # Left column: regime and description
+        ax.text(0.08, lvl["y"] + 0.22,
+                textwrap.fill(lvl["monetary"], width=28),
+                ha='left', va='center', fontsize=MIN_FONT - 2, fontweight='bold',
+                color='white' if dark else 'black')
 
-        # Description / historical events
-        ax.text(0.50, lvl["y"] - 0.14,
-                lvl["desc"],
-                ha='center', va='center', fontsize=MIN_FONT, fontstyle='italic',
-                color=COLORS['text_muted'])
+        ax.text(0.08, lvl["y"] - 0.42,
+                textwrap.fill(lvl["desc"], width=30),
+                ha='left', va='center', fontsize=MIN_FONT - 3, fontstyle='italic',
+                color=ink('text_muted', dark))
 
-        # Blake quote — inside the box on the right
-        ax.text(0.95, lvl["y"] + 0.16,
-                lvl["quote"],
-                ha='right', va='center', fontsize=MIN_FONT - 1, fontstyle='italic',
-                color=lvl["color"], alpha=0.75,
-                wrap=True)
+        # Right column: Blake quote
+        ax.text(0.94, lvl["y"] - 0.02,
+                textwrap.fill(lvl["quote"], width=32),
+                ha='right', va='center', fontsize=MIN_FONT - 3, fontstyle='italic',
+                color=ink(lvl["color"], dark),
+                alpha=0.75 if dark else 1.0)
 
     # Ascending arrows
-    arrow_kw = dict(facecolor=COLORS['text_light'] if dark else 'black', width=2.0,
+    arrow_kw = dict(facecolor='white' if dark else 'black', width=2.0,
                     headwidth=14, alpha=0.45)
-    gap = 0.55
+    gap = 0.88
     for i, lvl in enumerate(levels[:-1]):
         next_y = levels[i + 1]["y"]
         ax.annotate('', xy=(0.5, next_y - gap), xytext=(0.5, lvl["y"] + gap),
                     arrowprops=arrow_kw)
 
-    # Margin labels
-    ax.text(0.02, 1.0, 'NEWTONIAN\nSLEEP', ha='left', va='center',
-            fontsize=MIN_FONT, color=COLORS['ulro'], alpha=0.65,
+    # Margin labels (outside the tier boxes)
+    ax.text(-0.02, 1.0, 'NEWTONIAN\nSLEEP', ha='left', va='center',
+            fontsize=MIN_FONT, color=ink('ulro', dark), alpha=0.65 if dark else 1.0,
             rotation=90, fontstyle='italic')
-    ax.text(0.98, 7.6, 'JERUSALEM\nBUILT', ha='right', va='center',
-            fontsize=MIN_FONT, color=COLORS['eden'], alpha=0.65,
+    ax.text(1.035, 7.6, 'JERUSALEM\nBUILT', ha='right', va='center',
+            fontsize=MIN_FONT, color=ink('eden', dark), alpha=0.65 if dark else 1.0,
             rotation=-90, fontstyle='italic')
 
     # Left axis arc
-    ax.annotate('', xy=(0.03, 8.0), xytext=(0.03, 0.55),
-                arrowprops=dict(arrowstyle='->', color=COLORS['text_muted'],
+    ax.annotate('', xy=(-0.02, 8.0), xytext=(-0.02, 0.55),
+                arrowprops=dict(arrowstyle='->', color=ink('text_muted', dark),
                                 lw=2.2, connectionstyle='arc3,rad=0'))
-    ax.text(0.03, 4.3, 'ASCENDING\nVISION', ha='center', va='center',
-            fontsize=MIN_FONT, color=COLORS['text_muted'], alpha=0.55, rotation=90)
+    ax.text(-0.07, 4.3, 'ASCENDING\nVISION', ha='center', va='center',
+            fontsize=MIN_FONT, color=ink('text_muted', dark),
+            alpha=0.55 if dark else 1.0, rotation=90)
 
-    ax.set_xlim(-0.04, 1.04)
-    ax.set_ylim(-0.1, 9.0)
+    ax.set_xlim(-0.10, 1.10)
+    ax.set_ylim(-0.25, 9.0)
     ax.axis('off')
 
     # Source footnote
-    ax.text(0.5, -0.05,
+    ax.text(0.5, 0.01,
             "Blakean vision hierarchy after Frye (1947); monetary regimes after Flandreau (2004) & Redish (2000)",
-            ha='center', va='top', transform=ax.transAxes,
-            fontsize=MIN_FONT - 1, color=COLORS['text_muted'], fontstyle='italic')
+            ha='center', va='bottom', transform=ax.transAxes,
+            fontsize=MIN_FONT - 1, color=ink('text_muted', dark), fontstyle='italic')
 
     save_and_close(output_path, dark=dark, fig=fig)

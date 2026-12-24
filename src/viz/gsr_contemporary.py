@@ -4,7 +4,16 @@ import matplotlib.pyplot as plt
 import numpy as np
 from pathlib import Path
 
-from .core import COLORS, MIN_FONT, apply_style, default_legend, save_and_close, style_axes_spines
+from .core import (
+    COLORS,
+    MIN_FONT,
+    apply_style,
+    default_legend,
+    ink,
+    layout_annotations,
+    save_and_close,
+    style_axes_spines,
+)
 
 
 def render_gsr_contemporary(output_path: Path, dark: bool = False) -> None:
@@ -58,11 +67,13 @@ def render_gsr_contemporary(output_path: Path, dark: bool = False) -> None:
     # Reference lines
     ax.axhline(y=15.21, color=COLORS['gold_light'], linestyle=':', linewidth=1.6, alpha=0.55)
     ax.text(2010.15, 17.8, "Newton's 1717 Mint Ratio (15.21 : 1)",
-            color=COLORS['gold_light'], fontsize=MIN_FONT, alpha=0.75, fontstyle='italic')
+            color=ink('gold_light', dark), fontsize=MIN_FONT, alpha=0.75 if dark else 1.0,
+            fontstyle='italic')
 
     ax.axhline(y=16.0, color=COLORS['eden'], linestyle=':', linewidth=1.2, alpha=0.38)
-    ax.text(2024.5, 14.0, "Bryan's 16:1 Free Silver",
-            color=COLORS['eden'], fontsize=MIN_FONT - 1, alpha=0.60, fontstyle='italic')
+    ax.text(2021.4, 14.0, "Bryan's 16:1 Free Silver",
+            color=ink('eden', dark), fontsize=MIN_FONT - 1, alpha=0.60 if dark else 1.0,
+            fontstyle='italic')
 
     historical = years_arr < 2026
     scenario = years_arr >= 2025.75
@@ -77,34 +88,37 @@ def render_gsr_contemporary(output_path: Path, dark: bool = False) -> None:
     ax.axhspan( 0,  60, alpha=0.07, color=COLORS['chart_yellow'])
     ax.axhspan(85, 135, alpha=0.07, color=COLORS['orc_fire'])
     ax.text(2024.5, 30, 'Illustrative\nLower Band',
-            ha='center', va='center', fontsize=MIN_FONT, color=COLORS['chart_yellow'],
-            alpha=0.85, fontstyle='italic')
+            ha='center', va='center', fontsize=MIN_FONT, color=ink('chart_yellow', dark),
+            alpha=0.85 if dark else 1.0, fontstyle='italic')
     ax.text(2010.8, 113, 'Illustrative\nUpper Band',
-            ha='center', va='center', fontsize=MIN_FONT, color=COLORS['orc_fire'],
-            alpha=0.85, fontstyle='italic')
+            ha='center', va='center', fontsize=MIN_FONT, color=ink('orc_fire', dark),
+            alpha=0.85 if dark else 1.0, fontstyle='italic')
 
     # Event annotations
     events = [
-        (2020.25, 125.45, COLORS['orc_fire'],       'COVID-era illustrative knot\n(2020)',     'right', -0.20),
-        (2021.0,   69.0,  COLORS['urizenic_blue'],  'Silver Squeeze\n(Feb 2021)',                'left',   0.05),
-        (2022.25,  80.0,  COLORS['generation'],     'Russian reserve freeze\n(2022 context)',       'left',   0.05),
-        (2023.5,   79.0,  COLORS['accent_violet'],  'BRICS+ Summit\nJohannesburg (Aug 2023)',    'right', -0.18),
-        (2026.08,  46.0,  COLORS['chart_yellow'],   '2026 scenario knot\n46:1 illustration', 'left', 0.05),
+        (2020.25, 125.45, 'orc_fire',       'COVID-era illustrative knot\n(2020)',     'center', -0.9, 113.0, 'top'),
+        (2021.0,   69.0,  'urizenic_blue',  'Silver Squeeze\n(Feb 2021)',                'left',    0.05, 82.0, 'bottom'),
+        (2022.25,  80.0,  'generation',     'Russian reserve freeze\n(2022 context)',    'left',    0.05, 98.0, 'bottom'),
+        (2023.5,   79.0,  'accent_violet',  'BRICS+ Summit\nJohannesburg (Aug 2023)',    'right',  -0.18, 86.0, 'bottom'),
+        (2026.08,  46.0,  'chart_yellow',   '2026 scenario knot\n46:1 illustration',     'right',  -0.05, 60.0, 'bottom'),
     ]
-    for (xv, yv, col, label, ha, xoff) in events:
+    event_annotations = []
+    for (xv, yv, token, label, ha, xoff, y_text, va) in events:
+        col = COLORS[token]
         ax.axvline(x=xv, color=col, linestyle='--', alpha=0.65, linewidth=1.8, zorder=3)
         ax.plot(xv, yv, 'o', color=col, markersize=11, zorder=7)
-        ax.annotate(
+        event_annotations.append(ax.annotate(
             label,
             xy=(xv, yv),
-            xytext=(xv + xoff, yv + 12),
-            fontsize=MIN_FONT - 1, color=col, fontweight='bold',
-            ha=ha, va='bottom',
+            xytext=(xv + xoff, y_text),
+            fontsize=MIN_FONT - 1, color=ink(token, dark), fontweight='bold',
+            ha=ha, va=va,
             arrowprops=dict(arrowstyle='->', color=col, lw=1.5),
-            bbox=dict(facecolor=COLORS['box_fill_dark'] if dark else COLORS['box_fill_light'], 
-                      edgecolor=col,
-                      boxstyle='round,pad=0.45', alpha=0.92),
-        )
+            bbox=dict(
+                facecolor=COLORS['box_fill_dark'] if dark else COLORS['box_fill_light'],
+                edgecolor=col, boxstyle='round,pad=0.45', alpha=0.92,
+            ),
+        ))
 
     ax.set_title(
         'Illustrative Gold-to-Silver Ratios and Federal Reserve Assets (2010–2026)',
@@ -118,6 +132,7 @@ def render_gsr_contemporary(output_path: Path, dark: bool = False) -> None:
     ax.grid(True, color=COLORS['grid'] if dark else '#e2e8f0', linestyle=':', alpha=0.55)
     style_axes_spines(ax, dark=dark)
     default_legend(ax, dark=dark, loc='upper left')
+    layout_annotations(fig, ax, event_annotations, direction=1, gap_px=8)
 
     # ── Bottom panel: Fed balance sheet ──────────────────────────────────────
     apply_style(fig, ax2, dark=dark)
@@ -141,7 +156,7 @@ def render_gsr_contemporary(output_path: Path, dark: bool = False) -> None:
     # Evidence scope
     ax2.text(0.01, 0.04,
              "Embedded approximate knots; line segments interpolate. Dashed series: scenario.",
-             transform=ax2.transAxes, fontsize=MIN_FONT - 1, color=COLORS['text_muted'],
+             transform=ax2.transAxes, fontsize=MIN_FONT - 1, color=ink('text_muted', dark),
              va='bottom', ha='left', fontstyle='italic')
 
     save_and_close(output_path, dark=dark, fig=fig)
