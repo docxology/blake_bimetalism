@@ -7,6 +7,7 @@
 | `test_manuscript.py` | Numeric token formatting and the manuscript builder's designed inputs |
 | `test_historical_claim_ledger.py` | Every registered value appears only on reviewed manuscript lines |
 | `test_viz_figures.py` | Real PNG generation for the seven plotters |
+| `test_viz_theming.py` | Light/dark theme colors, rcParams isolation, and timeline span |
 
 From the project root, prepare the [pinned Template and project environments](../docs/README.md#prepare-test-and-preview).
 The ordinary suite is a local check.

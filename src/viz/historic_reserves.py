@@ -35,7 +35,6 @@ def render_historic_reserves(output_path: Path, dark: bool = False) -> None:
 
     # ── Top panel: notes vs reserves ──────────────────────────────────────────
     apply_style(fig, ax, dark=dark)
-    ax.set_facecolor(COLORS['background'])
 
     ax.fill_between(years, notes, color='#e53e3e', alpha=0.30,
                     label='Fiduciary Paper Credit (Notes Issued, £M)')
@@ -82,7 +81,7 @@ def render_historic_reserves(output_path: Path, dark: bool = False) -> None:
     default_legend(ax, dark=dark, loc='upper left')
 
     # ── Bottom panel: reserve coverage ratio ──────────────────────────────────
-    ax2.set_facecolor(COLORS['background'])
+    apply_style(fig, ax2, dark=dark)
     ax2.plot(years, coverage_pct, color=COLORS['chart_yellow'], linewidth=2.5,
              marker='D', markersize=7, label='Reserve Coverage (%)')
     ax2.fill_between(years, coverage_pct, 0,
@@ -97,9 +96,9 @@ def render_historic_reserves(output_path: Path, dark: bool = False) -> None:
     ax2.set_xlabel('Year', color=COLORS['text_light'] if dark else 'black', fontsize=18, labelpad=8)
     ax2.set_ylim(0, 120)
     ax2.grid(True, color=COLORS['grid'] if dark else '#e2e8f0', linestyle=':')
-    style_axes_spines(ax2)
+    style_axes_spines(ax2, dark=dark)
     ax2.tick_params(colors=COLORS['text_light'] if dark else 'black', labelsize=MIN_FONT)
-    default_legend(ax2, loc='upper right')
+    default_legend(ax2, dark=dark, loc='upper right')
     ax2.text(1806, 8, '1797 scenario point: ~6.7 %',
              color=COLORS['orc_fire'], fontsize=MIN_FONT - 1, fontstyle='italic')
 

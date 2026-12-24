@@ -7,7 +7,7 @@ Twofold Generation until Velde's stability bound is breached (R > M + c) at the
 Adds an inset phase portrait and stability-zone annotation ring.
 """
 import matplotlib.pyplot as plt
-from .core import COLORS, MIN_FONT, apply_style, np, save_and_close
+from .core import COLORS, MIN_FONT, apply_style, default_legend, np, save_and_close
 from pathlib import Path
 
 
@@ -94,7 +94,8 @@ def render_alchemical_bimetallism(output_path: Path, dark: bool = False) -> None
             "1816\nSingular\nBoundary",
             ha='left', va='center', fontsize=MIN_FONT - 1, color=COLORS['orc_fire'],
             fontweight='bold',
-            bbox=dict(facecolor=COLORS['background'], edgecolor=COLORS['orc_fire'],
+            bbox=dict(facecolor=COLORS['background'] if dark else COLORS['box_fill_light'],
+                      edgecolor=COLORS['orc_fire'],
                       boxstyle='round,pad=0.4', alpha=0.88))
 
     # Los / Urizen pole labels
@@ -109,10 +110,7 @@ def render_alchemical_bimetallism(output_path: Path, dark: bool = False) -> None
             transform=ax.transAxes, fontsize=MIN_FONT - 2,
             color=COLORS['text_muted'], fontstyle='italic', va='bottom', ha='center')
 
-    ax.legend(loc='upper right', frameon=True, fontsize=MIN_FONT - 1,
-              facecolor=COLORS['background_light'],
-              edgecolor=COLORS['border'], labelcolor='white' if dark else 'black',
-              shadow=True, framealpha=0.92)
+    default_legend(ax, dark=dark, loc='upper right', fontsize=MIN_FONT - 1, shadow=True)
 
     ax.set_xlim(-5, escape_x[-1] + 5)
     ax.set_ylim(-6.5, escape_y[-1] + 4)
