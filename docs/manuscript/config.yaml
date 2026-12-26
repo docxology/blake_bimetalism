@@ -17,6 +17,9 @@ authors:
     corresponding: true
 
 publication:
+  github_repository: "docxology/blake_bimetalism"
+  repository_url: "https://github.com/docxology/blake_bimetalism"
+  release_status: "published"
   doi: "10.5281/zenodo.19335196"
   journal: "Zenodo"
   volume: ""
@@ -55,3 +58,26 @@ testing:
   max_test_failures: 0
   max_infra_test_failures: 0
   max_project_test_failures: 0
+
+files:
+  - 00_abstract.md
+  - 01_introduction.md
+  - 02a_newtonian_standard.md
+  - 02b_gresham_entropy.md
+  - 02c_bank_restriction_1797.md
+  - 02d_bullionist_controversy.md
+  - 03a_urizenic_materialism.md
+  - 03b_los_and_fourfold_vision.md
+  - 03c_alchemical_forges.md
+  - 04a_illuminated_nonduality.md
+  - 04b_coinage_act_1816.md
+  - 04c_esoteric_finance.md
+  - 05a_atlantic_crucible.md
+  - 05b_america_prophecy.md
+  - 05c_transatlantic_gresham.md
+  - 05d_absolute_fiat_void.md
+  - 05e_orcian_state_rebellion.md
+  - 05f_contemporary_metal_resurgence.md
+  - 06_discussion.md
+  - 07_conclusion.md
+  - 99_references.md
