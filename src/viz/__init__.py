@@ -16,3 +16,5 @@ __all__ = [
     'render_historic_reserves',
     'render_gsr_contemporary'
 ]
+
+__version__ = "1.0.0"

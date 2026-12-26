@@ -50,3 +50,9 @@ jobs:
         run: uv sync --locked --extra dev --python ${{ matrix.python-version }}
       - name: Run tests
         run: PYTHONPATH="$TEMPLATE_ROOT" uv run --locked --extra dev --python ${{ matrix.python-version }} python -m pytest tests/ -q
+      - name: Public-repository standard checks
+        run: |
+          PYTHONPATH="$TEMPLATE_ROOT" uv run --locked --extra dev --python ${{ matrix.python-version }} python scripts/check_versioning.py --root .
+          PYTHONPATH="$TEMPLATE_ROOT" uv run --locked --extra dev --python ${{ matrix.python-version }} python scripts/build_api_docs.py --check
+          PYTHONPATH="$TEMPLATE_ROOT" uv run --locked --extra dev --python ${{ matrix.python-version }} python scripts/render_manuscript.py --root . --validate-only
+          PYTHONPATH="$TEMPLATE_ROOT" uv run --locked --extra dev --python ${{ matrix.python-version }} python scripts/check_compliance.py --root .
