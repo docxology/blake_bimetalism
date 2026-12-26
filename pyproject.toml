@@ -13,10 +13,17 @@ authors = [
     {name = "Daniel Friedman", email = "daniel@activeinference.institute"}
 ]
 requires-python = ">=3.11"
+license = "CC-BY-4.0"
+license-files = ["LICENSE"]
 dependencies = [
     "matplotlib>=3.10.0",
     "numpy>=2.2.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/docxology/blake_bimetalism"
+Issues = "https://github.com/docxology/blake_bimetalism/issues"
+Paper = "https://danielarifriedman.com/papers/2026_Bimetalism/"
 
 [project.optional-dependencies]
 dev = [
