@@ -63,3 +63,4 @@ William Blake, bimetallic meta-stability, and the architecture of value: source,
 - [api/README.md](api/README.md) — API reference overview
 - [api/index.md](api/index.md) — generated API index
 - [releases/v1.0.0.md](releases/v1.0.0.md) — release notes
+- [1.0.0 citation](releases/v1.0.0/CITATION.cff) and [configuration](releases/v1.0.0/config.yaml) — historical publication metadata

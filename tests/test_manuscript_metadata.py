@@ -1,5 +1,6 @@
 """Exercise the paper metadata and documentation index against real files."""
 
+import json
 import re
 import tomllib
 from datetime import date
@@ -14,11 +15,29 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_paper_matches_project_version_and_published_date() -> None:
-    paper = load_config(ROOT)["paper"]
+    config = load_config(ROOT)
+    paper = config["paper"]
     project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     citation = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
     assert paper["version"] == project["project"]["version"] == citation["version"]
-    assert date.fromisoformat(str(paper["date"])) == date.fromisoformat(str(citation["date-released"]))
+    assert paper["version"] == config["publication"]["intended_version"]
+    codemeta = json.loads((ROOT / "codemeta.json").read_text(encoding="utf-8"))
+    assert codemeta["version"] == paper["version"]
+    assert codemeta["license"] == f"https://spdx.org/licenses/{project['project']['license']}"
+    assert config["publication"]["release_status"] == "unreleased"
+    assert {"doi", "identifiers", "date-released"}.isdisjoint(citation)
+    assert {"doi", "version_doi", "date_released"}.isdisjoint(config["publication"])
+    original = ROOT / "docs/releases/v1.0.0/CITATION.cff"
+    archived = yaml.safe_load(original.read_text(encoding="utf-8"))
+    preferred = citation["preferred-citation"]
+    record = config["publication"]["published_paper"]
+    assert preferred["version"] == record["version"] == "v1"
+    assert preferred["doi"] == record["doi"] == archived["doi"] == "10.5281/zenodo.19335196"
+    assert record["concept_doi"] == "10.5281/zenodo.19335195"
+    for field in ("title", "authors", "date-released", "identifiers", "url"):
+        assert preferred[field] == archived[field]
+    assert date.fromisoformat(str(paper["date"])) == archived["date-released"] == date(2026, 4, 3)
+    assert record["date"] == str(paper["date"])
     checks = {item["check"]: item["status"] for item in validate_manuscript(ROOT)}
     assert checks["manuscript.version"] == checks["manuscript.date"] == "pass"
 

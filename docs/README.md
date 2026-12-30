@@ -74,18 +74,51 @@ that checkout. From this project root, use the separate project lock:
 ```bash
 uv sync --frozen --extra dev
 PYTHONPATH="$TEMPLATE_ROOT" uv run --frozen --extra dev python -m pytest tests/ -q
-PYTHONPATH="$TEMPLATE_ROOT" uv run --frozen python -m scripts.analyze
-PYTHONPATH="$TEMPLATE_ROOT" uv run --frozen python -m scripts.generate_figures
+PYTHONPATH="$TEMPLATE_ROOT" uv run --frozen --extra dev python -m scripts.analyze
+PYTHONPATH="$TEMPLATE_ROOT" uv run --frozen --extra dev python -m scripts.generate_figures
 ```
 
-Register this checkout as `projects/working/blake_bimetalism` in the pinned
-Template checkout. Run the renderer from Template, using Pandoc,
+Use a fresh, isolated export of this project at
+`projects/working/blake_bimetalism` for each Template checkout. Keep
+the project and Template environments separate. Run the preparation commands
+above in the exported directory. Run the following from Template, using Pandoc,
 pandoc-crossref and XeLaTeX from its configured toolchain.
 
 ```bash
 uv run --frozen python scripts/pipeline/stage_03_render.py --project working/blake_bimetalism
-uv run --frozen python scripts/pipeline/stage_04_validate.py --project working/blake_bimetalism
+uv run --frozen python projects/working/blake_bimetalism/scripts/validate_references.py
 ```
+
+### Reference checks
+
+The analysis, figure preparation and validation commands check the four
+[reference records](manuscript/reference_records.json) against the exact source
+lines. These records document Hamilton’s proposed ratio, two lines of
+Blake’s *London*, and the date of Nixon’s address. The original
+[historical ledger](manuscript/historical_claim_ledger.json) retains the
+statutory fine weights. The [other uses of these numbers](manuscript/reference_number_contexts.json)
+are a change detector. They confer no evidence.
+
+The validation command invokes Template Stage 04. The pinned release lacks
+occurrence matching, so it receives no additional evidence files.
+For the [location-aware Template revision](https://github.com/docxology/template/tree/5b3b6a1a2776081ba4a51c85a334b9bd4b985b96),
+use the same procedure in a second disposable export. The project’s development dependencies include
+`markdown-it-py` for the newer evidence collector. The command verifies a
+copy of the four records under `data/` immediately before and after
+Stage 04, then checks the rendered provenance. Preserve this file with
+the resulting preview. It contributes to the source fingerprint.
+
+Start every render from a fresh, unlinked project export without `.git`
+or a `data/` directory. The source guard rejects a previously prepared
+ledger, including an interrupted run. Keep each preview in its own Template
+checkout. Never copy its generated `data/` back to the repository or into
+another preview. The archived SDK would use those numbers without checking
+the recorded locations.
+
+Calling raw Stage 04 on the newer revision leaves all four records outside
+automatic discovery and fails evidence validation. Raw validation on the
+older revision can accept the same digits in different contexts. Run the
+project command above for both revisions.
 
 Each figure is written to `output/figures/` in both themes as PNG and PDF.
 The manuscript references the dark PNG so PDF, HTML and slide outputs can all

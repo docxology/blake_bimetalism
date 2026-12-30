@@ -6,8 +6,8 @@ manuscript_dir: "docs/manuscript"
 paper:
   title: "The Golden Compass and the Lunar Flux"
   subtitle: "William Blake, Bimetallic Meta-stability, and the Architecture of Value"
-  version: "1.0.0"
-  date: "2026-04-03"
+  version: "2026.12.30"
+  date: "2026-04-03"  # Original paper date, independent of the software edition.
 
 authors:
   - name: "Daniel Ari Friedman"
@@ -19,12 +19,14 @@ authors:
 publication:
   github_repository: "docxology/blake_bimetalism"
   repository_url: "https://github.com/docxology/blake_bimetalism"
-  release_status: "published"
-  doi: "10.5281/zenodo.19335196"
-  journal: "Zenodo"
-  volume: ""
-  pages: ""
-  year: "2026"
+  release_status: "unreleased"
+  intended_version: "2026.12.30"
+  published_paper:
+    version: "v1"
+    doi: "10.5281/zenodo.19335196"
+    concept_doi: "10.5281/zenodo.19335195"
+    journal: "Zenodo"
+    date: "2026-04-03"
 
 keywords:
   - "William Blake"
