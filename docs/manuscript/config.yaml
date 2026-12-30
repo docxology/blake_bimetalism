@@ -6,8 +6,8 @@ manuscript_dir: "docs/manuscript"
 paper:
   title: "The Golden Compass and the Lunar Flux"
   subtitle: "William Blake, Bimetallic Meta-stability, and the Architecture of Value"
-  version: "4.0"
-  date: ""
+  version: "1.0.0"
+  date: "2026-04-03"
 
 authors:
   - name: "Daniel Ari Friedman"

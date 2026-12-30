@@ -16,6 +16,12 @@ The manuscript is aggressively modularized for programmatic parsing and renderin
 
 ## Configuration & Bibliography
 
+The manuscript validator checks `paper.version` against the package version in
+[`pyproject.toml`](../../pyproject.toml). The date in `paper.date` identifies the
+published paper in [`CITATION.cff`](../../CITATION.cff). The
+[repository release](../releases/v1.0.0.md) records the later adoption of the
+repository standard.
+
 The generation parameters are managed explicitly within `config.yaml`, including `paper.subtitle`, `paper.date`, `publication.journal`, `publication.year`, `metadata.geometry`, CC BY 4.0 licensing, `llm.reviews`, `llm.translations`, and the `testing.max_*` failure limits. The renderer discovers the manuscript in category order, with `00_abstract.md` first and any local `*.tex` files appended after the prose source.
 The bibliography provides historical and literary references. The [figure provenance guide](../README.md#figure-inputs-and-provenance) describes the illustrative inputs separately. The combined PDF build inserts a page break before the reference list so the bibliography opens on a new page.
 
