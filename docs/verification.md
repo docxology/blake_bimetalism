@@ -1,32 +1,36 @@
 # Verification — The Golden Compass and the Lunar Flux
 
-Run these checks from a clean checkout (`v1.0.0`):
+Set `TEMPLATE_ROOT` to the absolute path of the [pinned Template
+checkout](README.md#prepare-test-and-preview). From a clean checkout of
+this project, run the following checks in the project environment.
 
 ```bash
 uv sync --locked --extra dev
-uv run --no-sync pytest tests/ -q
-python scripts/check_versioning.py --root .
-python scripts/build_api_docs.py --check
-python scripts/render_manuscript.py --root . --validate-only
-python scripts/check_compliance.py --root .
+export PYTHONPATH="$TEMPLATE_ROOT"
+uv run --no-sync python -m pytest tests/ -q
+uv run --no-sync python scripts/check_versioning.py --root .
+uv run --no-sync python scripts/build_api_docs.py --check
+uv run --no-sync python scripts/render_manuscript.py --root . --validate-only
+uv run --no-sync python scripts/check_compliance.py --root .
 ```
 
 | Surface | Verified by |
 | --- | --- |
-| Repository tests | `uv run --no-sync pytest tests/ -q` |
+| Repository tests | `uv run --no-sync python -m pytest tests/ -q` |
 | CI workflows | `.github/workflows/tests.yml` |
-| Manuscript sources | `python scripts/render_manuscript.py --root . --validate-only` (and render/check when applicable) |
-| API docs freshness | `python scripts/build_api_docs.py --check` |
-| Version consistency | `python scripts/check_versioning.py --root .` |
-| Standard conformance | `python scripts/check_compliance.py --root .` |
+| Manuscript sources | `uv run --no-sync python scripts/render_manuscript.py --root . --validate-only` (and render/check when applicable) |
+| API docs freshness | `uv run --no-sync python scripts/build_api_docs.py --check` |
+| Version consistency | `uv run --no-sync python scripts/check_versioning.py --root .` |
+| Standard conformance | `uv run --no-sync python scripts/check_compliance.py --root .` |
 
 ## What this proves
 
-The checks establish that the code tests pass in the documented environment,
-that `docs/manuscript/` sources are complete and have no unresolved
-placeholders, that `docs/api/index.md` matches the generated source index,
-that version `1.0.0` agrees across package metadata, citation, and
-changelog, and that all required docxology public-repository standard surfaces
-exist. They do not independently validate scientific claims or external
-services; repository-specific evidence and limitations live in `docs/` and the
-manuscript.
+The tests exercise the model, generate figures, and check the published
+paper date and DOI against the original citation. The remaining commands
+check manuscript sources, compare the API index with the source code,
+and verify that package metadata, citation, changelog and build configuration
+share the same development version.
+
+Run the [Template preview](README.md#prepare-test-and-preview) separately
+to inspect the rendered pages. Historical claims still require evidence
+from their cited sources.

@@ -54,4 +54,7 @@ def main(output_dir: Path | None = None) -> None:
 
 
 if __name__ == "__main__":
+    from src.reference_scope import check_references
+
+    check_references(Path(__file__).resolve().parents[1])
     main()

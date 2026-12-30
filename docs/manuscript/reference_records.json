@@ -1,0 +1,94 @@
+{
+  "claims": [
+    {
+      "claim_id": "hamilton-fine-metal-ratio",
+      "kind": "number",
+      "value": "15",
+      "source": "Fine silver per unit of fine gold by weight in the US mint proposal and enactment",
+      "artifact_path": "docs/manuscript/reference_records.json",
+      "calculation": "Section 9 gives 371.25 grains of fine silver per dollar and 247.5 grains of fine gold per ten-dollar eagle. The ratio by fine weight is 371.25 × 10 / 247.5 = 15. Section 11 confirms the legal ratio.",
+      "primary_sources": [
+        {
+          "href": "https://fraser.stlouisfed.org/title/annual-report-secretary-treasury-state-finances-194/report-manufactures-december-1791-establishment-a-mint-january-1791-5630/fulltext",
+          "locator": "Report on the Establishment of a Mint (1791), final ratio recommendation immediately before the discussion of alloy"
+        },
+        {
+          "href": "https://www.govinfo.gov/content/pkg/STATUTE-1/pdf/STATUTE-1-Pg246-3.pdf#page=3",
+          "locator": "1 Stat. 248, section 9, ten-dollar eagle and one-dollar unit fine weights"
+        },
+        {
+          "href": "https://www.govinfo.gov/content/pkg/STATUTE-1/pdf/STATUTE-1-Pg246-3.pdf#page=4",
+          "locator": "1 Stat. 249, conclusion of section 11, relative weight of pure metals"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/00_abstract.md",
+          "line_sha256": "71c726625606e61ee275042ef1dc8a73a7f5636742cb518fcd00271b681542a6",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "blake-london-se-london7",
+      "kind": "number",
+      "value": "7",
+      "source": "Line number in the second stanza of London, Songs plate 46",
+      "artifact_path": "docs/manuscript/reference_records.json",
+      "primary_sources": [
+        {
+          "href": "https://blake.lib.asu.edu/html/songs_of_innocence_and_of_experience.html",
+          "locator": "SONGS 46, LONDON, SE-LONDON7, E27"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/01_introduction.md",
+          "line_sha256": "9d34d533eeca4c08e44820d3bee6cb1c7d5226debd4178055cf0f38c7357ed32",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "blake-london-se-london8",
+      "kind": "number",
+      "value": "8",
+      "source": "Line number in the second stanza of London, Songs plate 46",
+      "artifact_path": "docs/manuscript/reference_records.json",
+      "primary_sources": [
+        {
+          "href": "https://blake.lib.asu.edu/html/songs_of_innocence_and_of_experience.html",
+          "locator": "SONGS 46, LONDON, SE-LONDON8, E27"
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/01_introduction.md",
+          "line_sha256": "9d34d533eeca4c08e44820d3bee6cb1c7d5226debd4178055cf0f38c7357ed32",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "claim_id": "nixon-convertibility-address-day",
+      "kind": "number",
+      "value": "15",
+      "source": "Calendar day of the address announcing temporary suspension of dollar convertibility, subject to Treasury exceptions",
+      "artifact_path": "docs/manuscript/reference_records.json",
+      "date": "1971-08-15",
+      "primary_sources": [
+        {
+          "href": "https://www.presidency.ucsb.edu/documents/address-the-nation-outlining-new-economic-policy-the-challenge-peace",
+          "locator": "Address to the Nation Outlining a New Economic Policy, August 15, 1971. See the direction to Secretary Connally."
+        }
+      ],
+      "manuscript_occurrences": [
+        {
+          "path": "docs/manuscript/05d_absolute_fiat_void.md",
+          "line_sha256": "ab8409fceef0f144bef6a50faacfa6a9ad00756532092d280f4a0330b8b33e03",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

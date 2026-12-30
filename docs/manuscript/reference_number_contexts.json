@@ -1,0 +1,142 @@
+[
+  {
+    "context": "Hamilton ratio in the overview",
+    "value": "15",
+    "path": "docs/manuscript/01_introduction.md",
+    "line_sha256": "844cb348d1c9f541e8b7807aa3b277036f50898d0eee332255b833ce41cae8b9",
+    "count": 1
+  },
+  {
+    "context": "French coin ratio",
+    "value": "15",
+    "path": "docs/manuscript/02a_newtonian_standard.md",
+    "line_sha256": "04d96be20eaac731df76ecc17548bf649d8e9305ca66d766babf8de24d055140",
+    "count": 1
+  },
+  {
+    "context": "Four Zoas line range",
+    "value": "15",
+    "path": "docs/manuscript/03a_urizenic_materialism.md",
+    "line_sha256": "30f82f9711897b071b7e1cccde597afebe6efd1f95b6bfa43e0b3643e693c291",
+    "count": 1
+  },
+  {
+    "context": "Baucom citation pages",
+    "value": "15",
+    "path": "docs/manuscript/03a_urizenic_materialism.md",
+    "line_sha256": "bd1f700fef13e8424c2092ce54e993a735f7ebb1e60037afc581889b2f78d9b6",
+    "count": 1
+  },
+  {
+    "context": "Marriage plate number",
+    "value": "15",
+    "path": "docs/manuscript/04a_illuminated_nonduality.md",
+    "line_sha256": "1cfb3e1da5f0829c7791e77384dd82eb2d3ce39b43c188594d2280b2f9cd6217",
+    "count": 1
+  },
+  {
+    "context": "Statutory ratio in the Act discussion",
+    "value": "15",
+    "path": "docs/manuscript/05a_atlantic_crucible.md",
+    "line_sha256": "4986bb7c1eef37f7654a927224f22654bb2a523cc16dab57caa0959f3993e418",
+    "count": 1
+  },
+  {
+    "context": "Hamilton ratio in the analysis",
+    "value": "15",
+    "path": "docs/manuscript/05a_atlantic_crucible.md",
+    "line_sha256": "fbfb0701566a2bfd96154b8c20e90dc114b506e12c3df97d9edd4130ce26c48c",
+    "count": 1
+  },
+  {
+    "context": "US coinage statute section",
+    "value": "15",
+    "path": "docs/manuscript/05b_america_prophecy.md",
+    "line_sha256": "1bb4f00367c10107b25320d4c7f58af8a65c9a93874e52a4df598ffeef6dca00",
+    "count": 1
+  },
+  {
+    "context": "US statutory comparison table",
+    "value": "15",
+    "path": "docs/manuscript/05c_transatlantic_gresham.md",
+    "line_sha256": "809872d21b6683a75681ecc09c4458e8f3d4f944b35c1d384a67dc9bed42826a",
+    "count": 1
+  },
+  {
+    "context": "French and Hamburg comparison table",
+    "value": "15",
+    "path": "docs/manuscript/05c_transatlantic_gresham.md",
+    "line_sha256": "9c10cb82ed64a4c47f134ea745d0a870e8826c2cfc307517ade7c6d5d0716d3e",
+    "count": 2
+  },
+  {
+    "context": "Price comparison",
+    "value": "15",
+    "path": "docs/manuscript/05c_transatlantic_gresham.md",
+    "line_sha256": "b4ee8189c078e0979ef9474bd3666074c0e57327ba24580a8cf46ae18f090685",
+    "count": 1
+  },
+  {
+    "context": "Discussion of the US mint ratio",
+    "value": "15",
+    "path": "docs/manuscript/06_discussion.md",
+    "line_sha256": "3e3b7475bcabdfef01c5df26412139e320f37df8072af243110745219cb1fa2f",
+    "count": 1
+  },
+  {
+    "context": "Marriage plate number",
+    "value": "7",
+    "path": "docs/manuscript/04a_illuminated_nonduality.md",
+    "line_sha256": "1cfb3e1da5f0829c7791e77384dd82eb2d3ce39b43c188594d2280b2f9cd6217",
+    "count": 1
+  },
+  {
+    "context": "Viscomi page range",
+    "value": "7",
+    "path": "docs/manuscript/04a_illuminated_nonduality.md",
+    "line_sha256": "f905f63c7672532dabfdf7a333944dc197d2489d6cc4aa09e859a676fe161f74",
+    "count": 1
+  },
+  {
+    "context": "Postel chapter",
+    "value": "7",
+    "path": "docs/manuscript/05b_america_prophecy.md",
+    "line_sha256": "feb3eaaf305477cd1bc9d74e2268de636553afa92a79d617a27f4158b1dfa354",
+    "count": 1
+  },
+  {
+    "context": "French monetary quotation in pence",
+    "value": "8",
+    "path": "docs/manuscript/02a_newtonian_standard.md",
+    "line_sha256": "04d96be20eaac731df76ecc17548bf649d8e9305ca66d766babf8de24d055140",
+    "count": 1
+  },
+  {
+    "context": "Thornton chapter range",
+    "value": "8",
+    "path": "docs/manuscript/02c_bank_restriction_1797.md",
+    "line_sha256": "08a3b16dcf554a4592af77658a285e2b1ac70286d44c0e3f5b72d90f041485ac",
+    "count": 1
+  },
+  {
+    "context": "Thornton chapter range",
+    "value": "8",
+    "path": "docs/manuscript/02d_bullionist_controversy.md",
+    "line_sha256": "b56c0579fc1b7fd3bcb8f6cd25dded7f127b80e275c017e6e4c908f842de654b",
+    "count": 1
+  },
+  {
+    "context": "London line locator in a different passage",
+    "value": "8",
+    "path": "docs/manuscript/03a_urizenic_materialism.md",
+    "line_sha256": "52eb06bb4e5b23008b26bdb7effb650dac373da3828fed2d0eed4dc77aa81f78",
+    "count": 1
+  },
+  {
+    "context": "Viscomi page range",
+    "value": "8",
+    "path": "docs/manuscript/04a_illuminated_nonduality.md",
+    "line_sha256": "f905f63c7672532dabfdf7a333944dc197d2489d6cc4aa09e859a676fe161f74",
+    "count": 1
+  }
+]

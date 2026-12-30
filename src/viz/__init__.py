@@ -17,4 +17,4 @@ __all__ = [
     'render_gsr_contemporary'
 ]
 
-__version__ = "1.0.0"
+__version__ = "2026.12.30"

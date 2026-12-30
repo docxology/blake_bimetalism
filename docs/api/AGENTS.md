@@ -3,7 +3,10 @@
 Check the documented command paths and output fields against `scripts/`.
 Check Python names, signatures, validation, and return values against
 `src/`. Keep the plotting exports aligned across both facades, and use
-the [dated review notes](../TODO.md) for known rendering limitations.
+the [documentation index](../documentation-index.md) to locate the dated
+review notes before making claims about figure rendering. Verify the
+example in [README.md](README.md) against the test inputs and inspect the
+filenames from each theme in `output/figures/`.
 
 Preserve the distinction between assumed inputs, derived quantities,
 schematic diagrams, and manuscript citations. Follow the

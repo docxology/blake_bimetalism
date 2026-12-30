@@ -4,9 +4,11 @@ William Blake, bimetallic meta-stability, and the architecture of value: source,
 
 ## Setup and checks
 
+Set `TEMPLATE_ROOT` to the absolute path of the [pinned Template checkout](../README.md#prepare-test-and-preview).
+
 ```bash
 uv sync --locked --extra dev
-uv run --no-sync pytest tests/ -q
+PYTHONPATH="$TEMPLATE_ROOT" uv run --no-sync python -m pytest tests/ -q
 ```
 
 - Documentation map: [../README.md](../README.md)

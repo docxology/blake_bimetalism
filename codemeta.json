@@ -3,8 +3,8 @@
   "@type": "SoftwareSourceCode",
   "name": "blake_bimetalism",
   "description": "William Blake, Bimetallic Meta-stability, and the Architecture of Value",
-  "version": "1.0.0",
-  "license": "https://spdx.org/licenses/Apache-2.0",
+  "version": "2026.12.30",
+  "license": "https://spdx.org/licenses/CC-BY-4.0",
   "codeRepository": "https://github.com/docxology/blake_bimetalism",
   "author": [
     {

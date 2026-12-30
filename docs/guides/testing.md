@@ -1,9 +1,10 @@
 # Testing
 
-Tests live under `tests/` and run with:
+Set `TEMPLATE_ROOT` to the absolute path of the [pinned Template checkout](../README.md#prepare-test-and-preview). Run the tests from the project root.
 
 ```bash
-uv run --no-sync pytest tests/ -q
+uv sync --locked --extra dev
+PYTHONPATH="$TEMPLATE_ROOT" uv run --no-sync python -m pytest tests/ -q
 ```
 
 CI configuration: `.github/workflows/tests.yml`. The suite is deterministic and offline; tests use real
