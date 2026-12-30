@@ -24,9 +24,12 @@ import os
 import re
 import shutil
 import subprocess
+from datetime import date
 from pathlib import Path
 
 import yaml
+
+from .versioning import pyproject_version
 
 MANUSCRIPT_DIR = Path("docs/manuscript")
 DEFAULT_OUTPUT_DIR = Path("output/manuscript")
@@ -113,15 +116,22 @@ def validate_manuscript(root: Path) -> list[dict[str, str]]:
     paper = paper if isinstance(paper, dict) else {}
     title = paper.get("title")
     paper_version = paper.get("version")
+    project_version = pyproject_version(root)
     checks.append(_check("manuscript.title", "required", isinstance(title, str) and bool(title.strip()), repr(title)))
     checks.append(
         _check(
             "manuscript.version",
             "required",
-            isinstance(paper_version, str) and bool(paper_version.strip()),
-            repr(paper_version),
+            isinstance(paper_version, str) and bool(paper_version.strip()) and paper_version == project_version,
+            f"paper.version {paper_version!r} vs pyproject {project_version!r}",
         )
     )
+    paper_date = str(paper.get("date", ""))
+    try:
+        valid_date = date.fromisoformat(paper_date).isoformat() == paper_date
+    except ValueError:
+        valid_date = False
+    checks.append(_check("manuscript.date", "required", valid_date, f"paper.date {paper_date!r} (YYYY-MM-DD)"))
     authors = config.get("authors")
     authors_ok = (
         isinstance(authors, list)

@@ -32,16 +32,13 @@ William Blake, bimetallic meta-stability, and the architecture of value: source,
 | [`api/index.md`](api/index.md) | repository documentation |
 | [`manuscript/00_abstract.md`](manuscript/00_abstract.md) | repository documentation |
 | [`manuscript/01_introduction.md`](manuscript/01_introduction.md) | repository documentation |
-| [`manuscript/02_methods.md`](manuscript/02_methods.md) | repository documentation |
 | [`manuscript/02a_newtonian_standard.md`](manuscript/02a_newtonian_standard.md) | repository documentation |
 | [`manuscript/02b_gresham_entropy.md`](manuscript/02b_gresham_entropy.md) | repository documentation |
 | [`manuscript/02c_bank_restriction_1797.md`](manuscript/02c_bank_restriction_1797.md) | repository documentation |
 | [`manuscript/02d_bullionist_controversy.md`](manuscript/02d_bullionist_controversy.md) | repository documentation |
-| [`manuscript/03_results.md`](manuscript/03_results.md) | repository documentation |
 | [`manuscript/03a_urizenic_materialism.md`](manuscript/03a_urizenic_materialism.md) | repository documentation |
 | [`manuscript/03b_los_and_fourfold_vision.md`](manuscript/03b_los_and_fourfold_vision.md) | repository documentation |
 | [`manuscript/03c_alchemical_forges.md`](manuscript/03c_alchemical_forges.md) | repository documentation |
-| [`manuscript/04_discussion.md`](manuscript/04_discussion.md) | repository documentation |
 | [`manuscript/04a_illuminated_nonduality.md`](manuscript/04a_illuminated_nonduality.md) | repository documentation |
 | [`manuscript/04b_coinage_act_1816.md`](manuscript/04b_coinage_act_1816.md) | repository documentation |
 | [`manuscript/04c_esoteric_finance.md`](manuscript/04c_esoteric_finance.md) | repository documentation |

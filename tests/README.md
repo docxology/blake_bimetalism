@@ -6,6 +6,7 @@
 | `test_analyze_script.py` | Fixed example values, scope label, and repeatable JSON in temporary directories |
 | `test_generate_figures_script.py` | End-to-end export matrix (seven renderers × two themes × PNG/PDF) in a temporary directory |
 | `test_manuscript.py` | Numeric token formatting and the manuscript builder's designed inputs |
+| `test_manuscript_metadata.py` | Paper version, publication date and manuscript links in the documentation index |
 | `test_historical_claim_ledger.py` | Every registered value appears only on reviewed manuscript lines |
 | `test_viz_figures.py` | Real PNG generation for the seven plotters |
 | `test_viz_theming.py` | Light/dark theme colors, light-mode text contrast, rcParams isolation, annotation layout, and timeline span |

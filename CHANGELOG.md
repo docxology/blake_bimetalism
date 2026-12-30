@@ -6,6 +6,12 @@ All notable changes to `blake_bimetalism` are documented here. The format follow
 
 ## [Unreleased]
 
+### Fixed
+
+- Aligned the manuscript version with the package and restored the published
+  paper date from the citation record. Validation now checks both fields.
+- Removed three links to absent template chapters from the documentation index.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added
