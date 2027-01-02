@@ -6,6 +6,11 @@ All notable changes to `blake_bimetalism` are documented here. The format follow
 
 ## [Unreleased]
 
+### Fixed
+
+- Reject unknown manuscript formats before creating the output directory.
+  For example, `--formats md,hmtl` now exits with status 2 and names `hmtl`.
+
 ## [2026.12.30] (planned)
 
 ### Changed
